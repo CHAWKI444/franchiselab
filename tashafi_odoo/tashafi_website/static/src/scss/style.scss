@@ -1,0 +1,1542 @@
+/* ============================================
+   Tashafi Website – Main Stylesheet
+   Premium design with glassmorphism & modern UI
+   ============================================ */
+
+/* === Reset & Base === */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--tashafi-font-body);
+    color: var(--tashafi-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--tashafi-bg);
+}
+
+/* === Typography === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--tashafi-font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--tashafi-text);
+}
+
+.tashafi-section-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.tashafi-section-title span {
+    background: var(--tashafi-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tashafi-section-subtitle {
+    font-size: 1.15rem;
+    color: var(--tashafi-text-muted);
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+}
+
+/* === Layout === */
+.tashafi-section {
+    padding: var(--tashafi-section-padding);
+    position: relative;
+}
+
+.tashafi-section-alt {
+    background: var(--tashafi-bg-alt);
+}
+
+.tashafi-container {
+    max-width: var(--tashafi-container-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* === Navbar Override === */
+.tashafi-navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px) Saturate(180%);
+    -webkit-backdrop-filter: blur(20px) Saturate(180%);
+    border-bottom: 1px solid var(--tashafi-border-light);
+    transition: var(--tashafi-transition);
+    padding: 12px 0;
+}
+
+.tashafi-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: var(--tashafi-shadow-sm);
+}
+
+.tashafi-navbar .nav-link {
+    font-weight: 500;
+    font-size: 0.925rem;
+    color: var(--tashafi-text) !important;
+    padding: 8px 16px !important;
+    border-radius: var(--tashafi-radius-full);
+    transition: var(--tashafi-transition);
+    position: relative;
+}
+
+.tashafi-navbar .nav-link:hover {
+    color: var(--tashafi-primary) !important;
+    background: var(--tashafi-primary-50);
+}
+
+.tashafi-navbar .nav-link.active {
+    color: var(--tashafi-primary) !important;
+    background: var(--tashafi-primary-100);
+}
+
+/* === Hero Section === */
+.tashafi-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--tashafi-gradient-dark);
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+.tashafi-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: tashafi-float 15s ease-in-out infinite;
+}
+
+.tashafi-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(15, 118, 110, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: tashafi-float 20s ease-in-out infinite reverse;
+}
+
+.tashafi-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.tashafi-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--tashafi-radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--tashafi-accent-light);
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.tashafi-hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+}
+
+.tashafi-hero h1 .highlight {
+    background: var(--tashafi-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tashafi-hero p {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 560px;
+}
+
+/* === Buttons === */
+.tashafi-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: var(--tashafi-radius-full);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: var(--tashafi-transition);
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.tashafi-btn-primary {
+    background: var(--tashafi-gradient-primary);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(15, 118, 110, 0.3);
+}
+
+.tashafi-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(15, 118, 110, 0.4);
+    color: #fff;
+    text-decoration: none;
+}
+
+.tashafi-btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.tashafi-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.tashafi-btn-dark {
+    background: var(--tashafi-text);
+    color: #fff;
+}
+
+.tashafi-btn-dark:hover {
+    background: var(--tashafi-bg-dark);
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: var(--tashafi-shadow-lg);
+}
+
+/* === Cards === */
+.tashafi-card {
+    background: var(--tashafi-bg-card);
+    border-radius: var(--tashafi-radius-lg);
+    padding: 36px;
+    border: 1px solid var(--tashafi-border-light);
+    transition: var(--tashafi-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.tashafi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--tashafi-gradient-primary);
+    opacity: 0;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tashafi-shadow-lg);
+    border-color: transparent;
+}
+
+.tashafi-card:hover::before {
+    opacity: 1;
+}
+
+.tashafi-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--tashafi-radius-md);
+    background: var(--tashafi-primary-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--tashafi-primary);
+    margin-bottom: 20px;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-card:hover .tashafi-card-icon {
+    background: var(--tashafi-gradient-primary);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.tashafi-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.tashafi-card p {
+    color: var(--tashafi-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* === Glass Cards === */
+.tashafi-glass-card {
+    background: var(--tashafi-gradient-glass);
+    backdrop-filter: blur(20px) Saturate(180%);
+    -webkit-backdrop-filter: blur(20px) Saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--tashafi-radius-lg);
+    padding: 36px;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* === Auth Pages === */
+.tashafi-auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tashafi-gradient-dark);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.tashafi-auth-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: tashafi-float 20s infinite;
+}
+
+.tashafi-auth-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 2;
+    animation: tashafi-blur-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tashafi-auth-card {
+    padding: 3rem !important;
+}
+
+.tashafi-auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.tashafi-auth-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.tashafi-auth-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+}
+
+.tashafi-auth-actions {
+    margin-top: 2rem;
+}
+
+.tashafi-auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+.tashafi-auth-link {
+    color: var(--tashafi-accent-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-auth-link:hover {
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.tashafi-nav-auth .btn-link {
+    color: var(--tashafi-text) !important;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--tashafi-primary-50);
+    padding: 8px 20px;
+    border-radius: var(--tashafi-radius-full);
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-nav-auth .btn-link:hover {
+    background: var(--tashafi-primary);
+    color: #fff !important;
+}
+
+/* === Stats / Counters === */
+.tashafi-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    padding: 48px 0;
+}
+
+.tashafi-stat {
+    text-align: center;
+}
+
+.tashafi-stat-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--tashafi-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.tashafi-stat-label {
+    font-size: 0.95rem;
+    color: var(--tashafi-text-muted);
+    font-weight: 500;
+}
+
+/* === Testimonials === */
+.tashafi-testimonial {
+    background: var(--tashafi-bg-card);
+    border-radius: var(--tashafi-radius-lg);
+    padding: 40px;
+    border: 1px solid var(--tashafi-border-light);
+    position: relative;
+}
+
+.tashafi-testimonial-quote {
+    font-size: 5rem;
+    color: var(--tashafi-primary-200);
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    font-family: Georgia, serif;
+}
+
+.tashafi-testimonial p {
+    font-size: 1.1rem;
+    color: var(--tashafi-text);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+.tashafi-testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tashafi-testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--tashafi-primary-200);
+}
+
+.tashafi-testimonial-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--tashafi-text);
+}
+
+.tashafi-testimonial-title {
+    font-size: 0.85rem;
+    color: var(--tashafi-text-muted);
+}
+
+/* === Services Grid === */
+.tashafi-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+}
+
+/* === Process / Approach Steps === */
+.tashafi-steps {
+    position: relative;
+    padding-left: 60px;
+}
+
+.tashafi-steps::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--tashafi-gradient-primary);
+    opacity: 0.3;
+}
+
+.tashafi-step {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 20px;
+}
+
+.tashafi-step-number {
+    position: absolute;
+    left: -56px;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--tashafi-gradient-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.3);
+}
+
+.tashafi-step h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.tashafi-step p {
+    color: var(--tashafi-text-muted);
+    line-height: 1.7;
+}
+
+/* === Team Grid === */
+.tashafi-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.tashafi-team-card {
+    text-align: center;
+    padding: 40px 24px;
+    border-radius: var(--tashafi-radius-lg);
+    background: var(--tashafi-bg-card);
+    border: 1px solid var(--tashafi-border-light);
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--tashafi-shadow-lg);
+}
+
+.tashafi-team-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid var(--tashafi-primary-200);
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-team-card:hover .tashafi-team-photo {
+    border-color: var(--tashafi-primary);
+    box-shadow: 0 0 0 6px var(--tashafi-primary-50);
+}
+
+.tashafi-team-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.tashafi-team-title {
+    font-size: 0.9rem;
+    color: var(--tashafi-primary);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+/* === Blog / Insights Grid === */
+.tashafi-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 32px;
+}
+
+.tashafi-blog-card {
+    border-radius: var(--tashafi-radius-lg);
+    overflow: hidden;
+    background: var(--tashafi-bg-card);
+    border: 1px solid var(--tashafi-border-light);
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tashafi-shadow-lg);
+}
+
+.tashafi-blog-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-blog-card:hover .tashafi-blog-image {
+    transform: scale(1.03);
+}
+
+.tashafi-blog-body {
+    padding: 28px;
+}
+
+.tashafi-blog-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--tashafi-primary-50);
+    color: var(--tashafi-primary);
+    border-radius: var(--tashafi-radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.tashafi-blog-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.tashafi-blog-title a {
+    color: var(--tashafi-text);
+    text-decoration: none;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-blog-title a:hover {
+    color: var(--tashafi-primary);
+}
+
+.tashafi-blog-excerpt {
+    color: var(--tashafi-text-muted);
+    font-size: 0.925rem;
+    line-height: 1.7;
+}
+
+/* === Contact Section === */
+.tashafi-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.tashafi-contact-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--tashafi-border-light);
+}
+
+.tashafi-contact-info-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--tashafi-radius-md);
+    background: var(--tashafi-primary-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--tashafi-primary);
+    flex-shrink: 0;
+}
+
+.tashafi-form-group {
+    margin-bottom: 20px;
+}
+
+.tashafi-form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--tashafi-text);
+}
+
+.tashafi-form-input,
+.tashafi-form-textarea,
+select.tashafi-form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--tashafi-border);
+    border-radius: var(--tashafi-radius-md);
+    font-family: var(--tashafi-font-body);
+    font-size: 0.95rem;
+    color: var(--tashafi-text);
+    background: var(--tashafi-bg);
+    transition: var(--tashafi-transition);
+    outline: none;
+}
+
+.tashafi-form-input:focus,
+.tashafi-form-textarea:focus,
+select.tashafi-form-input:focus {
+    border-color: var(--tashafi-primary);
+    box-shadow: 0 0 0 4px var(--tashafi-primary-50);
+}
+
+.tashafi-form-textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.tashafi-form-alert {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: var(--tashafi-radius-md);
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Off-screen honeypot. margin-inline keeps it off-screen in LTR and RTL. */
+.tashafi-hp {
+    position: absolute;
+    inset-inline-start: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.tashafi-footer-social {
+    color: rgba(255, 255, 255, 0.5);
+    margin-inline-start: 16px;
+}
+
+/* === Footer === */
+.tashafi-footer {
+    background: var(--tashafi-gradient-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 80px 0 32px;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tashafi-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    z-index: -1;
+}
+
+.tashafi-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.tashafi-footer h4 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tashafi-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tashafi-footer-links li {
+    margin-bottom: 10px;
+}
+
+.tashafi-footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.925rem;
+    transition: var(--tashafi-transition);
+}
+
+.tashafi-footer-links a:hover {
+    color: var(--tashafi-accent-light);
+    padding-left: 4px;
+}
+
+.tashafi-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+/* === CTA Banner === */
+.tashafi-cta {
+    background: var(--tashafi-gradient-primary);
+    padding: 80px 0;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.tashafi-cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.tashafi-cta h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.tashafi-cta p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* === Success Page === */
+.tashafi-success {
+    text-align: center;
+    padding: 120px 0;
+}
+
+.tashafi-success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--tashafi-primary-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--tashafi-primary);
+    margin: 0 auto 24px;
+}
+
+/* === Responsive === */
+@media (max-width: 1024px) {
+    .tashafi-hero h1 {
+        font-size: 3rem;
+    }
+
+    .tashafi-section-title {
+        font-size: 2.25rem;
+    }
+
+    .tashafi-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tashafi-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .tashafi-hero {
+        min-height: 85vh;
+    }
+
+    .tashafi-hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .tashafi-hero p {
+        font-size: 1.05rem;
+    }
+
+    .tashafi-section {
+        padding: 64px 0;
+    }
+
+    .tashafi-section-title {
+        font-size: 1.85rem;
+    }
+
+    .tashafi-services-grid,
+    .tashafi-blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tashafi-team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tashafi-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tashafi-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tashafi-footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .tashafi-steps {
+        padding-left: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tashafi-hero h1 {
+        font-size: 1.85rem;
+    }
+
+    .tashafi-team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tashafi-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tashafi-container {
+        padding: 0 16px;
+    }
+}
+
+/* ==========================================
+   Custom AI Chatbot Widget
+   ========================================== */
+.tashafi-chatbot-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--tashafi-gradient-primary);
+    color: #fff;
+    border: none;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.4);
+    cursor: pointer;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.tashafi-chatbot-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.5);
+}
+
+/* ==========================================
+   Home Medical Section (example-style)
+   ========================================== */
+.tashafi-home-medical-view {
+    background: #f8fafc;
+    padding: 48px 0 24px;
+}
+
+.tashafi-home-medical-cta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #8858a8;
+    border-radius: 999px;
+    padding: 14px 20px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.tashafi-home-medical-cta-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.tashafi-home-medical-cta-content h3 {
+    color: #fff;
+    margin: 0 0 4px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.tashafi-home-medical-cta-content p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+}
+
+.tashafi-home-medical-cta-btn {
+    margin-left: auto;
+    white-space: nowrap;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.tashafi-home-medical-cta-btn:hover {
+    color: #8858a8;
+    background: #fff;
+    text-decoration: none;
+}
+
+.tashafi-home-medical-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 36px;
+    padding: 10px 6px;
+}
+
+.tashafi-home-medical-col h4 {
+    color: #7a4ea0;
+    font-size: 1.65rem;
+    margin-bottom: 14px;
+}
+
+.tashafi-home-medical-brand {
+    color: #7a4ea0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.tashafi-home-medical-col p {
+    color: #374151;
+    margin-bottom: 14px;
+}
+
+.tashafi-home-medical-contact,
+.tashafi-home-medical-links,
+.tashafi-home-medical-hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tashafi-home-medical-contact li {
+    margin-bottom: 10px;
+}
+
+.tashafi-home-medical-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.tashafi-home-medical-contact a:hover {
+    color: #7a4ea0;
+}
+
+.tashafi-home-medical-contact i {
+    color: #7a4ea0;
+    width: 16px;
+    text-align: center;
+}
+
+.tashafi-home-medical-links li {
+    margin-bottom: 10px;
+}
+
+.tashafi-home-medical-links a {
+    color: #111827;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.tashafi-home-medical-links a:hover {
+    color: #7a4ea0;
+}
+
+.tashafi-home-medical-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #d1d5db;
+    color: #374151;
+}
+
+.tashafi-home-medical-hours li span:last-child {
+    font-weight: 600;
+    color: #111827;
+}
+
+.tashafi-chatbot-btn.hidden {
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tashafi-chatbot-window {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    width: 380px;
+    height: 600px;
+    max-height: calc(100vh - 140px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: bottom right;
+}
+
+.tashafi-chatbot-window.active {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tashafi-chatbot-header {
+    background: var(--tashafi-gradient-primary);
+    color: #fff;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tashafi-chatbot-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.tashafi-chatbot-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.tashafi-chatbot-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f9fafb;
+    position: relative;
+    overflow: hidden;
+}
+
+.tashafi-chatbot-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+}
+
+/* Response for Chatbot Window */
+@media (max-width: 576px) {
+    .tashafi-chatbot-window {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+        transform-origin: bottom center;
+    }
+    .tashafi-chatbot-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .tashafi-home-medical-cta {
+        border-radius: 20px;
+        padding: 16px;
+    }
+
+    .tashafi-home-medical-cta-content h3 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .tashafi-home-medical-cta {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .tashafi-home-medical-cta-btn {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .tashafi-home-medical-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .tashafi-home-medical-cta-content h3 {
+        font-size: 1.45rem;
+        line-height: 1.25;
+    }
+
+    .tashafi-home-medical-col h4 {
+        font-size: 1.35rem;
+    }
+
+    .tashafi-home-medical-brand {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .tashafi-home-medical-view {
+        padding: 32px 0 20px;
+    }
+
+    .tashafi-home-medical-cta-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.35rem;
+    }
+
+    .tashafi-home-medical-cta-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 2px;
+    }
+
+    .tashafi-home-medical-cta-content p {
+        font-size: 0.92rem;
+    }
+
+    .tashafi-home-medical-grid {
+        gap: 18px;
+        padding: 0;
+    }
+
+    .tashafi-home-medical-contact a {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        align-items: start;
+        gap: 10px;
+        word-break: break-word;
+    }
+
+    .tashafi-home-medical-hours li {
+        font-size: 0.92rem;
+    }
+
+    .tashafi-footer {
+        padding: 56px 0 24px;
+    }
+
+    .tashafi-footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1.45;
+    }
+
+    .tashafi-cta {
+        padding: 56px 0;
+    }
+
+    .tashafi-cta h2 {
+        font-size: 1.7rem;
+    }
+
+    .tashafi-cta p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tashafi-home-medical-cta {
+        border-radius: 16px;
+    }
+
+    .tashafi-home-medical-cta-content h3 {
+        font-size: 1.05rem;
+    }
+
+    .tashafi-home-medical-cta-content p {
+        font-size: 0.86rem;
+    }
+
+    .tashafi-home-medical-cta-btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .tashafi-home-medical-col h4 {
+        font-size: 1.15rem;
+    }
+
+    .tashafi-home-medical-brand {
+        font-size: 1.55rem;
+    }
+
+    .tashafi-home-medical-hours li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+/* Booking /book-consultation — Google Calendar CTA (also in tashafi_booking booking.css; keep here so it always loads with website assets) */
+.tashafi-booking-gcal-section {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 45%, #f1f5f9 100%);
+    padding: 48px 0 64px;
+}
+
+.tashafi-booking-gcal-card {
+    max-width: 560px;
+    margin: 0 auto 32px;
+    padding: 48px 36px 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    box-shadow:
+        0 4px 6px -1px rgba(15, 23, 42, 0.06),
+        0 24px 48px -12px rgba(15, 118, 110, 0.12);
+}
+
+.tashafi-booking-gcal-icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 0 auto 28px;
+    max-width: 220px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+
+.tashafi-booking-gcal-icon-link:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: inherit;
+}
+
+.tashafi-booking-gcal-icon-ring {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.25rem;
+    color: #fff;
+    background: linear-gradient(145deg, #0f766e 0%, #0d9488 40%, #0ea5e9 100%);
+    box-shadow:
+        0 0 0 8px rgba(14, 165, 233, 0.12),
+        0 0 0 16px rgba(15, 118, 110, 0.06),
+        0 16px 40px rgba(15, 118, 110, 0.28);
+}
+
+.tashafi-booking-gcal-icon-link:hover .tashafi-booking-gcal-icon-ring {
+    box-shadow:
+        0 0 0 8px rgba(14, 165, 233, 0.18),
+        0 0 0 20px rgba(15, 118, 110, 0.08),
+        0 20px 48px rgba(15, 118, 110, 0.35);
+}
+
+.tashafi-booking-gcal-icon-caption {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0f766e;
+}
+
+.tashafi-booking-gcal-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 14px;
+    line-height: 1.25;
+    color: #0f172a;
+}
+
+.tashafi-booking-gcal-title span {
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tashafi-booking-gcal-lead {
+    color: #64748b;
+    margin: 0 0 26px;
+    line-height: 1.75;
+    font-size: 1rem;
+}
+
+.tashafi-booking-gcal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    box-shadow: 0 10px 28px rgba(15, 118, 110, 0.35);
+}
+
+.tashafi-booking-gcal-btn:hover {
+    color: #fff !important;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.tashafi-booking-gcal-hint {
+    margin: 18px 0 0;
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+    .tashafi-booking-gcal-section {
+        padding: 32px 0 48px;
+    }
+
+    .tashafi-booking-gcal-card {
+        padding: 32px 20px 28px;
+        border-radius: 22px;
+    }
+
+    .tashafi-booking-gcal-icon-ring {
+        width: 112px;
+        height: 112px;
+        font-size: 2.75rem;
+    }
+
+    .tashafi-booking-gcal-title {
+        font-size: 1.35rem;
+    }
+
+    .tashafi-booking-gcal-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .tashafi-booking-gcal-card {
+        padding: 24px 16px 22px;
+    }
+
+    .tashafi-booking-gcal-icon-ring {
+        width: 100px;
+        height: 100px;
+        font-size: 2.4rem;
+    }
+}

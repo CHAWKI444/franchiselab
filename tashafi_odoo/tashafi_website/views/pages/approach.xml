@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         APPROACH PAGE
+         ============================================ -->
+    <template id="page_approach" name="Tashafi Approach">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'approach'"/>
+            <t t-set="meta_title">Your visit – Tashafi Medical Complex</t>
+            <t t-set="meta_description">How a visit works at Tashafi in Abha: book, attend Saturday to Thursday, use on-site diagnostics, and follow up.</t>
+
+            <!-- Page Header -->
+            <section class="tashafi-section" style="background: var(--tashafi-gradient-dark); color: #fff; padding: 120px 0 80px;">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-hero-badge" style="margin: 0 auto 16px;">
+                        <i class="fa fa-compass"/> Your visit
+                    </div>
+                    <h1 class="tashafi-section-title" style="color: #fff;">
+                        How a visit <span>works</span>
+                    </h1>
+                    <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8;">
+                        An online request is not a confirmed time until the clinic confirms it.
+                        Emergency care does not use this booking form.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Philosophy -->
+            <section class="tashafi-section">
+                <div class="tashafi-container">
+                    <div class="row align-items-center" style="margin-bottom: 60px;">
+                        <div class="col-lg-6 tashafi-reveal-left">
+                            <h2 class="tashafi-section-title">
+                                Before you <span>come</span>
+                            </h2>
+                            <p style="color: var(--tashafi-text-muted); line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem;">
+                                Use the booking form for a clinic visit. Write the specialty in the notes
+                                (for example cardiology or pediatrics). The team confirms the time by email.
+                            </p>
+                            <p style="color: var(--tashafi-text-muted); line-height: 1.8;">
+                                If you need an ambulance or emergency care, call 92014580.
+                                Do not wait for an appointment confirmation.
+                            </p>
+                        </div>
+                        <div class="col-lg-6 tashafi-reveal-right">
+                            <div class="tashafi-services-grid" style="grid-template-columns: 1fr 1fr;">
+                                <div class="tashafi-card" style="text-align: center; padding: 28px;">
+                                    <div class="tashafi-card-icon" style="margin: 0 auto 16px;">
+                                        <i class="fa fa-search"/>
+                                    </div>
+                                    <h4 style="font-size: 1rem; font-weight: 700;">Book online</h4>
+                                </div>
+                                <div class="tashafi-card" style="text-align: center; padding: 28px;">
+                                    <div class="tashafi-card-icon" style="margin: 0 auto 16px;">
+                                        <i class="fa fa-users"/>
+                                    </div>
+                                    <h4 style="font-size: 1rem; font-weight: 700;">We confirm</h4>
+                                </div>
+                                <div class="tashafi-card" style="text-align: center; padding: 28px;">
+                                    <div class="tashafi-card-icon" style="margin: 0 auto 16px;">
+                                        <i class="fa fa-cogs"/>
+                                    </div>
+                                    <h4 style="font-size: 1rem; font-weight: 700;">Come to Abha</h4>
+                                </div>
+                                <div class="tashafi-card" style="text-align: center; padding: 28px;">
+                                    <div class="tashafi-card-icon" style="margin: 0 auto 16px;">
+                                        <i class="fa fa-line-chart"/>
+                                    </div>
+                                    <h4 style="font-size: 1rem; font-weight: 700;">Follow up</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Methodology Steps -->
+            <section class="tashafi-section tashafi-section-alt">
+                <div class="tashafi-container">
+                    <div class="text-center" style="margin-bottom: 48px;">
+                        <h2 class="tashafi-section-title tashafi-reveal">
+                            Four steps for a <span>clinic visit</span>
+                        </h2>
+                        <p class="tashafi-section-subtitle tashafi-reveal">
+                            This path is for scheduled care. It is not the emergency path.
+                        </p>
+                    </div>
+
+                    <div style="max-width: 750px; margin: 0 auto;">
+                        <div class="tashafi-steps">
+                            <div class="tashafi-step tashafi-reveal">
+                                <div class="tashafi-step-number">1</div>
+                                <h3>Request a time</h3>
+                                <p>Open Book an appointment, choose general, specialist, or follow-up, and add the specialty in the notes.</p>
+                            </div>
+                            <div class="tashafi-step tashafi-reveal">
+                                <div class="tashafi-step-number">2</div>
+                                <h3>Wait for confirmation</h3>
+                                <p>You receive an email that the request arrived. The visit is confirmed only when the clinic replies with a time.</p>
+                            </div>
+                            <div class="tashafi-step tashafi-reveal">
+                                <div class="tashafi-step-number">3</div>
+                                <h3>Attend on King Fahd Road</h3>
+                                <p>Clinic hours are Saturday to Thursday, 9:00–16:00. Imaging, laboratory, and the pharmacy are in the complex.</p>
+                            </div>
+                            <div class="tashafi-step tashafi-reveal">
+                                <div class="tashafi-step-number">4</div>
+                                <h3>Follow up if asked</h3>
+                                <p>Use the follow-up visit type for a later appointment. Friday clinics are closed; emergency care is still 24/7.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Differentiators -->
+            <section class="tashafi-section">
+                <div class="tashafi-container text-center">
+                    <h2 class="tashafi-section-title tashafi-reveal">
+                        What to expect <span>on site</span>
+                    </h2>
+                    <div class="tashafi-services-grid tashafi-stagger" style="margin-top: 40px;">
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-globe"/></div>
+                            <h3>Abha complex</h3>
+                            <p>One address: King Fahd Road, Abha, Asir.</p>
+                        </div>
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-language"/></div>
+                            <h3>English and Arabic</h3>
+                            <p>The site and the assistant can be used in both languages.</p>
+                        </div>
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-trophy"/></div>
+                            <h3>Same facts everywhere</h3>
+                            <p>Hours, phone 92014580, and email info@tashafi.com.sa match the contact page.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <t t-call="tashafi_website.snippet_cta_banner"/>
+        </t>
+    </template>
+</odoo>

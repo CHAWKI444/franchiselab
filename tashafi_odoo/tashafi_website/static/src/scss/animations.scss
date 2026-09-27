@@ -1,0 +1,286 @@
+/* ============================================
+   Tashafi Animations & Micro-interactions
+   ============================================ */
+
+/* === Keyframes === */
+@keyframes tashafi-float {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(20px, -30px);
+    }
+
+    50% {
+        transform: translate(-10px, 20px);
+    }
+
+    75% {
+        transform: translate(15px, 10px);
+    }
+}
+
+@keyframes tashafi-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tashafi-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes tashafi-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tashafi-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes tashafi-slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes tashafi-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(15, 118, 110, 0);
+    }
+}
+
+@keyframes tashafi-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes tashafi-count-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tashafi-zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tashafi-blur-in {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* === Scroll Reveal Classes === */
+.tashafi-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tashafi-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tashafi-reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tashafi-reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.tashafi-reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tashafi-reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.tashafi-reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tashafi-reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* === Stagger delays for children === */
+.tashafi-stagger>*:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.tashafi-stagger>*:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.tashafi-stagger>*:nth-child(3) {
+    transition-delay: 0.15s;
+}
+
+.tashafi-stagger>*:nth-child(4) {
+    transition-delay: 0.2s;
+}
+
+.tashafi-stagger>*:nth-child(5) {
+    transition-delay: 0.25s;
+}
+
+.tashafi-stagger>*:nth-child(6) {
+    transition-delay: 0.3s;
+}
+
+.tashafi-stagger>*:nth-child(7) {
+    transition-delay: 0.35s;
+}
+
+.tashafi-stagger>*:nth-child(8) {
+    transition-delay: 0.4s;
+}
+
+/* === Hero text animation === */
+.tashafi-hero-content .tashafi-hero-badge {
+    animation: tashafi-fade-up 0.8s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.tashafi-hero-content h1 {
+    animation: tashafi-fade-up 0.8s ease forwards;
+    animation-delay: 0.4s;
+    opacity: 0;
+}
+
+.tashafi-hero-content p {
+    animation: tashafi-fade-up 0.8s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+}
+
+.tashafi-hero-content .tashafi-hero-actions {
+    animation: tashafi-fade-up 0.8s ease forwards;
+    animation-delay: 0.8s;
+    opacity: 0;
+}
+
+/* === Navbar scroll effect flag === */
+.tashafi-navbar-scrolled {
+    box-shadow: var(--tashafi-shadow-sm);
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* === Loading shimmer === */
+.tashafi-loading {
+    background: linear-gradient(90deg,
+            var(--tashafi-border-light) 25%,
+            var(--tashafi-bg) 50%,
+            var(--tashafi-border-light) 75%);
+    background-size: 200% 100%;
+    animation: tashafi-shimmer 1.5s infinite;
+}
+
+/* === Button pulse on CTA === */
+.tashafi-btn-pulse {
+    animation: tashafi-pulse 2s infinite;
+}
+
+/* === Reduce motion preference === */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .tashafi-reveal,
+    .tashafi-reveal-left,
+    .tashafi-reveal-right,
+    .tashafi-reveal-scale {
+        opacity: 1;
+        transform: none;
+    }
+}

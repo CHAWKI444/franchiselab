@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tashafi_testimonial_public,tashafi.testimonial.public,model_tashafi_testimonial,base.group_public,1,0,0,0
+access_tashafi_testimonial_user,tashafi.testimonial.user,model_tashafi_testimonial,base.group_user,1,0,0,0
+access_tashafi_testimonial_designer,tashafi.testimonial.designer,model_tashafi_testimonial,website.group_website_designer,1,1,1,1
+access_tashafi_testimonial_admin,tashafi.testimonial.admin,model_tashafi_testimonial,base.group_system,1,1,1,1
+access_tashafi_service_public,tashafi.service.public,model_tashafi_service,base.group_public,1,0,0,0
+access_tashafi_service_user,tashafi.service.user,model_tashafi_service,base.group_user,1,0,0,0
+access_tashafi_service_designer,tashafi.service.designer,model_tashafi_service,website.group_website_designer,1,1,1,1
+access_tashafi_service_admin,tashafi.service.admin,model_tashafi_service,base.group_system,1,1,1,1
+access_tashafi_team_member_public,tashafi.team.member.public,model_tashafi_team_member,base.group_public,1,0,0,0
+access_tashafi_team_member_user,tashafi.team.member.user,model_tashafi_team_member,base.group_user,1,0,0,0
+access_tashafi_team_member_designer,tashafi.team.member.designer,model_tashafi_team_member,website.group_website_designer,1,1,1,1
+access_tashafi_team_member_admin,tashafi.team.member.admin,model_tashafi_team_member,base.group_system,1,1,1,1

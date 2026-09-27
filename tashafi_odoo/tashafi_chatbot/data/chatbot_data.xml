@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default Chatbot Configuration -->
+        <record id="default_chatbot_config" model="tashafi.chatbot.config">
+            <field name="name">Tashafi Chatbot</field>
+            <field name="is_active" eval="True"/>
+            <field name="ai_provider">mistral</field>
+            <field name="model_name">mistral-small-latest</field>
+            <field name="max_tokens">500</field>
+            <field name="temperature">0.3</field>
+            <field name="confidence_threshold">0.5</field>
+            <field name="auto_create_lead" eval="True"/>
+        </record>
+
+        <!-- Demo Knowledge Base Entries -->
+        <record id="kb_about" model="tashafi.knowledge.base">
+            <field name="name">About Tashafi</field>
+            <field name="category">about</field>
+            <field name="keywords">about,company,tashafi,who,mission,vision</field>
+            <field name="content_en">Tashafi is a medical complex on King Fahd Road in Abha, Saudi Arabia. It has offered medical care for thirteen years. Patients book clinic visits Saturday to Thursday, 9:00 to 16:00. Friday clinics are closed. Emergency and ambulance care are available 24/7 on 92014580.</field>
+            <field name="content_ar">تشافي مجمع طبي على طريق الملك فهد في أبها. يقدم الرعاية منذ ثلاث عشرة سنة. مواعيد العيادات من السبت إلى الخميس، من 9:00 إلى 16:00. العيادات مغلقة يوم الجمعة. الطوارئ والإسعاف متاحان على مدار الساعة على الرقم 92014580.</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="kb_services" model="tashafi.knowledge.base">
+            <field name="name">Our Services</field>
+            <field name="category">services</field>
+            <field name="keywords">services,clinic,specialty,cardiology,pediatrics,emergency,dental,laboratory</field>
+            <field name="content_en">Tashafi lists these clinics and departments: general medicine and emergency, surgery, gynecology and obstetrics, pediatrics, cardiology, neurology, psychiatry, endocrinology, pulmonology, gastroenterology, urology, dentistry, radiology, laboratory, and pharmacy. The full list is on the Services page.</field>
+            <field name="content_ar">تشمل عيادات تشافي: الطب العام والطوارئ، الجراحة، النساء والولادة، الأطفال، القلب، الأعصاب، الطب النفسي، الغدد، الصدر، الجهاز الهضمي، المسالك، الأسنان، الأشعة، المختبر، والصيدلية. القائمة الكاملة في صفحة الخدمات.</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="kb_booking" model="tashafi.knowledge.base">
+            <field name="name">Booking Information</field>
+            <field name="category">contact</field>
+            <field name="keywords">book,appointment,schedule,meeting,consultation,call,free</field>
+            <field name="content_en">Book a clinic visit at /book-consultation. Choose a general consultation, a specialist visit (write the specialty in the notes), or a follow-up. The request is confirmed only when the clinic replies. Clinic hours are Saturday to Thursday, 9:00 to 16:00. For an emergency call 92014580. Do not use the booking form for emergencies.</field>
+            <field name="content_ar">احجز زيارة عيادة من صفحة /book-consultation. اختر استشارة عامة أو زيارة تخصص (اكتب التخصص في الملاحظات) أو متابعة. يُؤكد الموعد فقط عندما ترد العيادة. ساعات العيادات من السبت إلى الخميس، 9:00 إلى 16:00. للطوارئ اتصل على 92014580. لا تستخدم نموذج الحجز للطوارئ.</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="kb_contact" model="tashafi.knowledge.base">
+            <field name="name">Contact Information</field>
+            <field name="category">contact</field>
+            <field name="keywords">contact,email,phone,address,location,office,hours</field>
+            <field name="content_en">Tashafi Medical Complex is on King Fahd Road, Abha, Saudi Arabia. Email info@tashafi.com.sa. Phone and WhatsApp: 92014580. Clinic appointments: Saturday to Thursday, 9:00 to 16:00. Friday clinics are closed. Emergency and ambulance: 24/7 on the same phone number.</field>
+            <field name="content_ar">مجمع تشافي الطبي على طريق الملك فهد في أبها. البريد info@tashafi.com.sa. الهاتف وواتساب: 92014580. مواعيد العيادات من السبت إلى الخميس، 9:00 إلى 16:00. العيادات مغلقة يوم الجمعة. الطوارئ والإسعاف على مدار الساعة على نفس الرقم.</field>
+            <field name="sequence">40</field>
+        </record>
+    </data>
+</odoo>

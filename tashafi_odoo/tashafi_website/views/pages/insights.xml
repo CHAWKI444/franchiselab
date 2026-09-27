@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         INSIGHTS PAGE (Blog Listing)
+         ============================================ -->
+    <template id="page_insights" name="Tashafi Insights">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'insights'"/>
+            <t t-set="meta_title">Articles – Tashafi Medical Complex</t>
+            <t t-set="meta_description">Articles from Tashafi Medical Complex in Abha.</t>
+
+            <!-- Page Header -->
+            <section class="tashafi-section" style="background: var(--tashafi-gradient-dark); color: #fff; padding: 120px 0 80px;">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-hero-badge" style="margin: 0 auto 16px;">
+                        <i class="fa fa-newspaper-o"/> Articles
+                    </div>
+                    <h1 class="tashafi-section-title" style="color: #fff;">
+                        Health <span>articles</span>
+                    </h1>
+                    <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8;">
+                        Notes from the complex. They do not replace a visit or emergency care.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Blog Posts Grid -->
+            <section class="tashafi-section">
+                <div class="tashafi-container">
+                    <t t-if="blog_posts">
+                        <div class="tashafi-blog-grid tashafi-stagger">
+                            <t t-foreach="blog_posts" t-as="post">
+                                <div class="tashafi-blog-card tashafi-reveal">
+                                    <div style="overflow: hidden;">
+                                        <div class="tashafi-blog-image" style="background: var(--tashafi-gradient-primary); display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa fa-file-text-o" style="font-size: 3rem; color: rgba(255,255,255,0.3);"/>
+                                        </div>
+                                    </div>
+                                    <div class="tashafi-blog-body">
+                                        <t t-if="post.blog_id">
+                                            <span class="tashafi-blog-tag">
+                                                <t t-esc="post.blog_id.name"/>
+                                            </span>
+                                        </t>
+                                        <div class="tashafi-blog-title">
+                                            <a t-att-href="post.website_url">
+                                                <t t-esc="post.name"/>
+                                            </a>
+                                        </div>
+                                        <p class="tashafi-blog-excerpt">
+                                            <t t-esc="post.subtitle or ''"/>
+                                        </p>
+                                        <div style="margin-top: 16px; font-size: 0.85rem; color: var(--tashafi-text-light);">
+                                            <i class="fa fa-calendar me-1"/>
+                                            <t t-esc="post.published_date" t-options="{'widget': 'date'}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="text-center" style="padding: 80px 0;">
+                            <div style="font-size: 4rem; color: var(--tashafi-border); margin-bottom: 20px;">
+                                <i class="fa fa-newspaper-o"/>
+                            </div>
+                            <h3 style="color: var(--tashafi-text-muted);">No articles yet</h3>
+                            <p style="color: var(--tashafi-text-light);">
+                                To book a visit, use the appointment page. For an emergency, call 92014580.
+                            </p>
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <t t-call="tashafi_website.snippet_cta_banner"/>
+        </t>
+    </template>
+</odoo>

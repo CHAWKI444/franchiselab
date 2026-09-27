@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tashafi_booking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Please enter your name."
+msgstr "يرجى إدخال اسمك."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صالح."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Please choose a consultation type."
+msgstr "يرجى اختيار نوع الاستشارة."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Please choose a date and a time."
+msgstr "يرجى اختيار التاريخ والوقت."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Please choose a valid date and time."
+msgstr "يرجى اختيار تاريخ ووقت صالحين."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/controllers/website_booking.py:0
+msgid "Could not book this slot."
+msgstr "تعذر حجز هذا الموعد."
+
+#. module: tashafi_booking
+#: code:addons/tashafi_booking/models/appointment.py:0
+msgid "Please choose a future date and time."
+msgstr "يرجى اختيار تاريخ ووقت في المستقبل."

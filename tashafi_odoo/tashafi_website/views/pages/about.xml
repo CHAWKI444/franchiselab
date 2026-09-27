@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         ABOUT PAGE
+         ============================================ -->
+    <template id="page_about" name="Tashafi About">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'about'"/>
+            <t t-set="meta_title">About Tashafi Medical Complex – Abha</t>
+            <t t-set="meta_description">Tashafi is a medical complex on King Fahd Road in Abha, with clinics, diagnostics, a pharmacy, and 24/7 emergency care.</t>
+
+            <!-- Page Header -->
+            <section class="tashafi-section" style="background: var(--tashafi-gradient-dark); color: #fff; padding: 120px 0 80px;">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-hero-badge" style="margin: 0 auto 16px;">
+                        <i class="fa fa-building"/> About Us
+                    </div>
+                    <h1 class="tashafi-section-title" style="color: #fff;">
+                        Who We <span>Are</span>
+                    </h1>
+                    <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8;">
+                        A medical complex in Abha: clinics for everyday care, diagnostics on site,
+                        and emergency support when the clinic is closed.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Our Story -->
+            <section class="tashafi-section">
+                <div class="tashafi-container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 tashafi-reveal-left">
+                            <h2 class="tashafi-section-title">
+                                Our <span>Story</span>
+                            </h2>
+                            <p style="color: var(--tashafi-text-muted); line-height: 1.8; margin-bottom: 20px;">
+                                Tashafi has provided medical care in Abha for thirteen years.
+                                The complex is on King Fahd Road.
+                            </p>
+                            <p style="color: var(--tashafi-text-muted); line-height: 1.8; margin-bottom: 20px;">
+                                The name comes from the Arabic word for healing. Patients come
+                                for a clinic visit, imaging or laboratory tests, and the pharmacy.
+                            </p>
+                            <p style="color: var(--tashafi-text-muted); line-height: 1.8;">
+                                Appointments are Saturday to Thursday, 9:00–16:00. Friday the
+                                clinics are closed. Emergency and ambulance care stay open 24/7.
+                            </p>
+                        </div>
+                        <div class="col-lg-6 tashafi-reveal-right">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="tashafi-glass-card" style="background: var(--tashafi-primary-50); border: 1px solid var(--tashafi-primary-200); text-align: center; padding: 32px 20px;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--tashafi-primary);">13</div>
+                                    <div style="color: var(--tashafi-text-muted); font-size: 0.9rem; font-weight: 500;">Years in Abha</div>
+                                </div>
+                                <div class="tashafi-glass-card" style="background: var(--tashafi-primary-50); border: 1px solid var(--tashafi-primary-200); text-align: center; padding: 32px 20px;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--tashafi-primary);">15</div>
+                                    <div style="color: var(--tashafi-text-muted); font-size: 0.9rem; font-weight: 500;">Specialties listed</div>
+                                </div>
+                                <div class="tashafi-glass-card" style="background: var(--tashafi-primary-50); border: 1px solid var(--tashafi-primary-200); text-align: center; padding: 32px 20px;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--tashafi-primary);">6</div>
+                                    <div style="color: var(--tashafi-text-muted); font-size: 0.9rem; font-weight: 500;">Clinic days a week</div>
+                                </div>
+                                <div class="tashafi-glass-card" style="background: var(--tashafi-primary-50); border: 1px solid var(--tashafi-primary-200); text-align: center; padding: 32px 20px;">
+                                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--tashafi-primary);">24/7</div>
+                                    <div style="color: var(--tashafi-text-muted); font-size: 0.9rem; font-weight: 500;">Emergency care</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values -->
+            <section class="tashafi-section tashafi-section-alt">
+                <div class="tashafi-container text-center">
+                    <h2 class="tashafi-section-title tashafi-reveal">
+                        Our <span>Values</span>
+                    </h2>
+                    <p class="tashafi-section-subtitle tashafi-reveal">
+                        How the complex treats patients who walk in or book online.
+                    </p>
+
+                    <div class="tashafi-services-grid tashafi-stagger">
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-shield"/></div>
+                            <h3>Clear information</h3>
+                            <p>Hours, location, and what a booking means are stated the same way on every page.</p>
+                        </div>
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-lightbulb-o"/></div>
+                            <h3>Care on one site</h3>
+                            <p>Clinics, imaging, laboratory, and pharmacy are in the same complex.</p>
+                        </div>
+                        <div class="tashafi-card tashafi-reveal">
+                            <div class="tashafi-card-icon"><i class="fa fa-handshake-o"/></div>
+                            <h3>Emergency access</h3>
+                            <p>When the clinics are closed, emergency and ambulance care remain available.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="tashafi-section" t-if="team_members">
+                <div class="tashafi-container text-center">
+                    <h2 class="tashafi-section-title tashafi-reveal">
+                        Our <span>Team</span>
+                    </h2>
+                    <p class="tashafi-section-subtitle tashafi-reveal">
+                        Clinicians and staff published by the complex.
+                    </p>
+
+                    <div class="tashafi-team-grid tashafi-stagger">
+                        <t t-foreach="team_members" t-as="member">
+                            <div class="tashafi-team-card tashafi-reveal">
+                                <t t-if="member.photo">
+                                    <img t-att-src="'/web/image/tashafi.team.member/%s/photo' % member.id"
+                                         t-att-alt="member.name"
+                                         class="tashafi-team-photo"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="tashafi-team-photo" style="background: var(--tashafi-primary-100); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; color: var(--tashafi-primary);">
+                                        <i class="fa fa-user"/>
+                                    </div>
+                                </t>
+                                <div class="tashafi-team-name"><t t-esc="member.name"/></div>
+                                <div class="tashafi-team-title"><t t-esc="member.job_title"/></div>
+                                <p style="font-size: 0.9rem; color: var(--tashafi-text-muted); margin-top: 8px;">
+                                    <t t-esc="member.bio"/>
+                                </p>
+                                <t t-if="member.linkedin">
+                                    <a t-att-href="member.linkedin" target="_blank" style="color: var(--tashafi-primary); font-size: 1.2rem;">
+                                        <i class="fa fa-linkedin-square"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <t t-call="tashafi_website.snippet_cta_banner"/>
+        </t>
+    </template>
+</odoo>

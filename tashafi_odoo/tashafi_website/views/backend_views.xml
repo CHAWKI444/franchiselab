@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_service_tree" model="ir.ui.view">
+        <field name="name">tashafi.service.tree</field>
+        <field name="model">tashafi.service</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="subtitle"/>
+                <field name="is_published"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_service_form" model="ir.ui.view">
+        <field name="name">tashafi.service.form</field>
+        <field name="model">tashafi.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="subtitle"/>
+                            <field name="icon"/>
+                            <field name="color"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_published"/>
+                            <field name="image" widget="image"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_team_member_tree" model="ir.ui.view">
+        <field name="name">tashafi.team.member.tree</field>
+        <field name="model">tashafi.team.member</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="job_title"/>
+                <field name="is_published"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_team_member_form" model="ir.ui.view">
+        <field name="name">tashafi.team.member.form</field>
+        <field name="model">tashafi.team.member</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="job_title"/>
+                            <field name="email"/>
+                            <field name="linkedin"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_published"/>
+                            <field name="photo" widget="image"/>
+                        </group>
+                    </group>
+                    <field name="bio"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_testimonial_tree" model="ir.ui.view">
+        <field name="name">tashafi.testimonial.tree</field>
+        <field name="model">tashafi.testimonial</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="author_name"/>
+                <field name="author_company"/>
+                <field name="rating"/>
+                <field name="is_published"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_testimonial_form" model="ir.ui.view">
+        <field name="name">tashafi.testimonial.form</field>
+        <field name="model">tashafi.testimonial</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="author_name"/>
+                            <field name="author_title"/>
+                            <field name="author_company"/>
+                            <field name="rating"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_published"/>
+                            <field name="author_photo" widget="image"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tashafi_service" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">tashafi.service</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_tashafi_team" model="ir.actions.act_window">
+        <field name="name">Team</field>
+        <field name="res_model">tashafi.team.member</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_tashafi_testimonial" model="ir.actions.act_window">
+        <field name="name">Testimonials</field>
+        <field name="res_model">tashafi.testimonial</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_tashafi_content"
+              name="Tashafi Content"
+              parent="website.menu_website_configuration"
+              sequence="80"
+              groups="website.group_website_designer,base.group_system"/>
+    <menuitem id="menu_tashafi_services"
+              name="Services"
+              parent="menu_tashafi_content"
+              action="action_tashafi_service"
+              sequence="10"/>
+    <menuitem id="menu_tashafi_team"
+              name="Team"
+              parent="menu_tashafi_content"
+              action="action_tashafi_team"
+              sequence="20"/>
+    <menuitem id="menu_tashafi_testimonials"
+              name="Testimonials"
+              parent="menu_tashafi_content"
+              action="action_tashafi_testimonial"
+              sequence="30"/>
+</odoo>

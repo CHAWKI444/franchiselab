@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_privacy" name="Tashafi Privacy">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'privacy'"/>
+            <section class="tashafi-section" style="padding-top: 140px;">
+                <div class="tashafi-container" style="max-width: 800px;">
+                    <t t-if="(request.env.lang or '').startswith('ar')">
+                        <h1 class="tashafi-section-title">سياسة <span>الخصوصية</span></h1>
+                        <p>تجمع تشافي الاسم والبريد والهاتف ومحتوى الرسائل وطلبات المواعيد فقط للرد على طلبك وإدارة الحجز.</p>
+                        <p>لا نبيع هذه البيانات. يمكن لفريق تشافي الاطلاع عليها داخل أودو (العملاء المحتملون، المواعيد، المحادثات).</p>
+                        <p>لطلب الاطلاع أو الحذف، راسل <a href="mailto:info@tashafi.com.sa">info@tashafi.com.sa</a>.</p>
+                    </t>
+                    <t t-else="">
+                        <h1 class="tashafi-section-title">Privacy <span>Policy</span></h1>
+                        <p>Tashafi collects your name, email, phone, message, and appointment details so we can reply and manage your booking.</p>
+                        <p>We do not sell this data. Tashafi staff can see it inside Odoo (leads, appointments, and chats).</p>
+                        <p>To ask for access or deletion, email <a href="mailto:info@tashafi.com.sa">info@tashafi.com.sa</a>.</p>
+                    </t>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <template id="page_terms" name="Tashafi Terms">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'terms'"/>
+            <section class="tashafi-section" style="padding-top: 140px;">
+                <div class="tashafi-container" style="max-width: 800px;">
+                    <t t-if="(request.env.lang or '').startswith('ar')">
+                        <h1 class="tashafi-section-title">شروط <span>الخدمة</span></h1>
+                        <p>طلب الموعد عبر الموقع هو طلب، وليس تأكيداً نهائياً، إلى أن يؤكده الفريق.</p>
+                        <p>معلومات الموقع عامة ولا تغني عن استشارة طبية أو مهنية مخصصة لحالتك.</p>
+                        <p>باستخدام نماذج الاتصال أو الحجز، فأنت توافق على استخدام بياناتك للرد عليك كما هو موضح في سياسة الخصوصية.</p>
+                    </t>
+                    <t t-else="">
+                        <h1 class="tashafi-section-title">Terms of <span>Service</span></h1>
+                        <p>An appointment request on this website is a request, not a confirmed booking, until our team confirms it.</p>
+                        <p>Website content is general information. It does not replace advice tailored to your situation.</p>
+                        <p>By using the contact or booking forms, you agree that we use your details to respond, as described in the privacy policy.</p>
+                    </t>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

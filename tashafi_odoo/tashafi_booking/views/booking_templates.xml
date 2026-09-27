@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Native booking form inserted into the website booking page. -->
+    <template id="booking_native_form" inherit_id="tashafi_website.page_booking" name="Tashafi Native Booking Form">
+        <xpath expr="//div[@id='tashafi-native-booking']" position="replace">
+            <div class="tashafi-native-booking" id="tashafi-native-booking">
+                <h2 class="tashafi-section-title text-center tashafi-reveal">
+                    Request an <span>appointment</span>
+                </h2>
+                <p class="text-center" style="color: var(--tashafi-text-muted); max-width: 640px; margin: 0 auto 28px;">
+                        Choose a clinic visit and a time. We confirm by email. Times use your browser timezone, or Abha time if none is set. An emergency is a phone call to 92014580, not this form.
+                </p>
+
+                <div t-if="booking_error" class="tashafi-form-alert" role="alert">
+                    <t t-esc="booking_error"/>
+                </div>
+
+                <form t-if="appointment_types" action="/book-consultation/submit" method="post" class="tashafi-card tashafi-booking-form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="tashafi-hp" aria-hidden="true">
+                        <label for="booking-company-url">Company URL</label>
+                        <input type="text" id="booking-company-url" name="company_url" tabindex="-1" autocomplete="off"/>
+                    </div>
+
+                    <div class="tashafi-form-group">
+                        <label class="tashafi-form-label" for="appointment_type_id">Consultation type</label>
+                        <select id="appointment_type_id" name="appointment_type_id" class="tashafi-form-input" required="required">
+                            <option value="">Select a type</option>
+                            <t t-foreach="appointment_types" t-as="atype">
+                                <option t-att-value="atype.id"
+                                        t-att-selected="str(atype.id) == (booking_values or {}).get('appointment_type_id')">
+                                    <t t-esc="atype.name"/>
+                                    <t t-if="atype.duration_label"> · <t t-esc="atype.duration_label"/></t>
+                                    <t t-if="atype.price_label"> · <t t-esc="atype.price_label"/></t>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="tashafi-booking-form-grid">
+                        <div class="tashafi-form-group">
+                            <label class="tashafi-form-label" for="booking_name">Full name</label>
+                            <input type="text" id="booking_name" name="partner_name" class="tashafi-form-input"
+                                   required="required" t-att-value="(booking_values or {}).get('partner_name')"/>
+                        </div>
+                        <div class="tashafi-form-group">
+                            <label class="tashafi-form-label" for="booking_email">Email</label>
+                            <input type="email" id="booking_email" name="email" class="tashafi-form-input"
+                                   required="required" t-att-value="(booking_values or {}).get('email')"/>
+                        </div>
+                        <div class="tashafi-form-group">
+                            <label class="tashafi-form-label" for="booking_phone">Phone</label>
+                            <input type="tel" id="booking_phone" name="phone" class="tashafi-form-input"
+                                   t-att-value="(booking_values or {}).get('phone')"/>
+                        </div>
+                        <div class="tashafi-form-group">
+                            <label class="tashafi-form-label" for="booking_date">Date</label>
+                            <input type="date" id="booking_date" name="date" class="tashafi-form-input"
+                                   required="required" t-att-value="(booking_values or {}).get('date')"/>
+                        </div>
+                        <div class="tashafi-form-group">
+                            <label class="tashafi-form-label" for="booking_time">Time</label>
+                            <input type="time" id="booking_time" name="time" class="tashafi-form-input"
+                                   required="required" t-att-value="(booking_values or {}).get('time')"/>
+                        </div>
+                    </div>
+
+                    <div class="tashafi-form-group">
+                        <label class="tashafi-form-label" for="booking_notes">Notes</label>
+                        <textarea id="booking_notes" name="notes" class="tashafi-form-textarea"><t t-esc="(booking_values or {}).get('notes') or ''"/></textarea>
+                    </div>
+
+                    <button type="submit" class="tashafi-btn tashafi-btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fa fa-calendar-check-o"/> Request appointment
+                    </button>
+                </form>
+                <p t-else="" class="text-center" style="color: var(--tashafi-text-muted);">
+                    Online booking types are not published yet. Use the contact form or the calendar link below.
+                </p>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="page_booking_thanks" name="Tashafi Booking Thanks">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'booking'"/>
+            <section class="tashafi-success">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-success-icon">
+                        <i class="fa fa-check"/>
+                    </div>
+                    <h2 class="tashafi-section-title">
+                        Request <span>received</span>
+                    </h2>
+                    <p style="color: var(--tashafi-text-muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.8;">
+                        Thank you. A confirmation email is on its way, and our team will confirm the time.
+                    </p>
+                    <a href="/" class="tashafi-btn tashafi-btn-primary">
+                        <i class="fa fa-home"/> Back to Home
+                    </a>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,57 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tashafi_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_home
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_about
+msgid "About"
+msgstr "من نحن"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_services
+msgid "Services"
+msgstr "الخدمات"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_approach
+msgid "Your visit"
+msgstr "زيارتك"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_insights
+msgid "Insights"
+msgstr "مقالات"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_book
+msgid "Book"
+msgstr "احجز"
+
+#. module: tashafi_website
+#: model:website.menu,name:tashafi_website.menu_contact
+msgid "Contact"
+msgstr "تواصل"
+
+#. module: tashafi_website
+#: code:addons/tashafi_website/controllers/main.py:0
+msgid "Please complete the required fields."
+msgstr "يرجى إكمال الحقول المطلوبة."
+
+#. module: tashafi_website
+#: code:addons/tashafi_website/controllers/main.py:0
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صالح."

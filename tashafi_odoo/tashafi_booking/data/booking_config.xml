@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- set_param updates an existing key. A record create fails when the key
+             is already in the database without this xml id. -->
+        <function model="ir.config_parameter" name="set_param"
+                  eval="('tashafi_booking.google_calendar_embed_url', 'https://calendar.app.google/vvYMQRX9uhA7QX926')"/>
+    </data>
+</odoo>

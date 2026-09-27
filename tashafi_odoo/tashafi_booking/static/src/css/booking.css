@@ -1,0 +1,323 @@
+/* ============================================================
+   Tashafi Booking — Static CSS
+   Loaded via web.assets_frontend (see __manifest__.py)
+   ============================================================ */
+
+/* ── Section layout ── */
+.tashafi-booking-hero {
+    background: var(--tashafi-gradient-dark, linear-gradient(135deg, #0f172a 0%, #1e293b 100%));
+    color: #fff;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+
+.tashafi-booking-hero .tashafi-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* ── Booking cards grid ── */
+.tashafi-booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.tashafi-booking-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.tashafi-booking-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.tashafi-booking-card.featured {
+    border-color: var(--tashafi-primary, #0f766e);
+    border-width: 2px;
+}
+
+.tashafi-booking-card.featured::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--tashafi-gradient-primary, linear-gradient(90deg, #0f766e, #14b8a6));
+    border-radius: 16px 16px 0 0;
+}
+
+/* ── Card icon ── */
+.tashafi-booking-card .card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.4rem;
+}
+
+/* ── Price badge ── */
+.tashafi-booking-card .price-label {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--tashafi-primary, #0f766e);
+    margin: 12px 0;
+}
+
+/* ── CTA button inside card ── */
+.tashafi-booking-card .tashafi-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .tashafi-booking-hero {
+        padding: 80px 20px 50px;
+    }
+
+    .tashafi-booking-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 16px;
+    }
+}
+
+/* ── Google Calendar CTA card (/book-consultation) ── */
+.tashafi-booking-gcal-section {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 45%, #f1f5f9 100%);
+    padding: 48px 0 64px;
+}
+
+.tashafi-booking-gcal-card {
+    max-width: 560px;
+    margin: 0 auto 32px;
+    padding: 48px 36px 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    box-shadow:
+        0 4px 6px -1px rgba(15, 23, 42, 0.06),
+        0 24px 48px -12px rgba(15, 118, 110, 0.12);
+}
+
+.tashafi-booking-gcal-icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 0 auto 28px;
+    max-width: 220px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+
+.tashafi-booking-gcal-icon-link:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: inherit;
+}
+
+.tashafi-booking-gcal-icon-ring {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.25rem;
+    color: #fff;
+    background: linear-gradient(145deg, #0f766e 0%, #0d9488 40%, #0ea5e9 100%);
+    box-shadow:
+        0 0 0 8px rgba(14, 165, 233, 0.12),
+        0 0 0 16px rgba(15, 118, 110, 0.06),
+        0 16px 40px rgba(15, 118, 110, 0.28);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.tashafi-booking-gcal-icon-link:hover .tashafi-booking-gcal-icon-ring {
+    box-shadow:
+        0 0 0 8px rgba(14, 165, 233, 0.18),
+        0 0 0 20px rgba(15, 118, 110, 0.08),
+        0 20px 48px rgba(15, 118, 110, 0.35);
+}
+
+.tashafi-booking-gcal-icon-caption {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0f766e;
+}
+
+.tashafi-booking-gcal-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 14px;
+    line-height: 1.25;
+    color: #0f172a;
+}
+
+.tashafi-booking-gcal-title span {
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tashafi-booking-gcal-lead {
+    color: #64748b;
+    margin: 0 0 26px;
+    line-height: 1.75;
+    font-size: 1rem;
+}
+
+.tashafi-booking-gcal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    box-shadow: 0 10px 28px rgba(15, 118, 110, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tashafi-booking-gcal-btn:hover {
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(15, 118, 110, 0.42);
+    text-decoration: none;
+}
+
+.tashafi-booking-gcal-hint {
+    margin: 18px 0 0;
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+
+/* Google Calendar / appointment embed (website iframe) */
+.tashafi-booking-iframe-shell {
+    position: relative;
+}
+
+.tashafi-booking-gcal-frame {
+    width: 100%;
+    min-height: min(85vh, 720px);
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .tashafi-booking-gcal-section {
+        padding: 32px 0 48px;
+    }
+
+    .tashafi-booking-gcal-card {
+        margin: 0 auto 24px;
+        padding: 32px 20px 28px;
+        border-radius: 22px;
+    }
+
+    .tashafi-booking-gcal-icon-ring {
+        width: 112px;
+        height: 112px;
+        font-size: 2.75rem;
+    }
+
+    .tashafi-booking-gcal-title {
+        font-size: 1.35rem;
+    }
+
+    .tashafi-booking-gcal-btn {
+        width: 100%;
+        padding: 14px 22px;
+    }
+
+    .tashafi-booking-iframe-shell {
+        min-height: 320px !important;
+    }
+
+    .tashafi-booking-gcal-frame {
+        min-height: 420px;
+        height: 420px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .tashafi-booking-gcal-card {
+        padding: 24px 16px 22px;
+    }
+
+    .tashafi-booking-gcal-icon-ring {
+        width: 100px;
+        height: 100px;
+        font-size: 2.4rem;
+    }
+
+    .tashafi-booking-gcal-frame {
+        min-height: 360px;
+        height: 360px !important;
+    }
+}
+
+.tashafi-booking-form {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    padding: 32px;
+}
+
+.tashafi-booking-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+.tashafi-native-booking {
+    margin-bottom: 56px;
+}
+
+@media (max-width: 768px) {
+    .tashafi-booking-form {
+        padding: 20px 16px;
+    }
+
+    .tashafi-booking-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

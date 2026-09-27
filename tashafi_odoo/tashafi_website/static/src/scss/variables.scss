@@ -1,0 +1,67 @@
+/* ============================================
+   Tashafi Design System - CSS Variables
+   ============================================ */
+
+:root {
+    /* Primary Palette */
+    --tashafi-primary: #0f766e;
+    --tashafi-primary-light: #14b8a6;
+    --tashafi-primary-dark: #0d5c56;
+    --tashafi-primary-50: #f0fdfa;
+    --tashafi-primary-100: #ccfbf1;
+    --tashafi-primary-200: #99f6e4;
+
+    /* Secondary / Accent */
+    --tashafi-accent: #0ea5e9;
+    --tashafi-accent-light: #38bdf8;
+    --tashafi-accent-dark: #0369a1;
+
+    /* Gold accent */
+    --tashafi-gold: #d4a853;
+    --tashafi-gold-light: #e8c878;
+    --tashafi-gold-dark: #b08d3e;
+
+    /* Neutrals */
+    --tashafi-bg: #ffffff;
+    --tashafi-bg-alt: #f8fafc;
+    --tashafi-bg-dark: #0f172a;
+    --tashafi-bg-card: #ffffff;
+    --tashafi-text: #1e293b;
+    --tashafi-text-muted: #64748b;
+    --tashafi-text-light: #94a3b8;
+    --tashafi-border: #e2e8f0;
+    --tashafi-border-light: #f1f5f9;
+
+    /* Gradients */
+    --tashafi-gradient-primary: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%);
+    --tashafi-gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --tashafi-gradient-gold: linear-gradient(135deg, #d4a853 0%, #e8c878 100%);
+    --tashafi-gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+
+    /* Typography */
+    --tashafi-font-heading: 'Inter', 'Tajawal', sans-serif;
+    --tashafi-font-body: 'Inter', 'Tajawal', sans-serif;
+    --tashafi-font-ar: 'Tajawal', 'Inter', sans-serif;
+
+    /* Spacing */
+    --tashafi-section-padding: 100px 0;
+    --tashafi-container-max: 1200px;
+
+    /* Shadows */
+    --tashafi-shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --tashafi-shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --tashafi-shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --tashafi-shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+    --tashafi-shadow-glow: 0 0 30px rgba(14,165,233,0.15);
+
+    /* Borders */
+    --tashafi-radius-sm: 8px;
+    --tashafi-radius-md: 12px;
+    --tashafi-radius-lg: 20px;
+    --tashafi-radius-xl: 28px;
+    --tashafi-radius-full: 9999px;
+
+    /* Transitions */
+    --tashafi-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --tashafi-transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}

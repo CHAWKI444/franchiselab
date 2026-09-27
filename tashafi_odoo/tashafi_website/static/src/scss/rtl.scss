@@ -1,0 +1,130 @@
+/* ============================================
+   Tashafi RTL (Right-to-Left) Stylesheet
+   Arabic language support
+   ============================================ */
+
+html[dir="rtl"] body,
+html[lang="ar"] body {
+    font-family: var(--tashafi-font-ar);
+    direction: rtl;
+    text-align: right;
+}
+
+/* === Typography RTL === */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6 {
+    font-family: var(--tashafi-font-ar);
+}
+
+/* === Navbar RTL === */
+html[dir="rtl"] .tashafi-navbar .navbar-nav {
+    flex-direction: row-reverse;
+}
+
+/* === Hero RTL === */
+html[dir="rtl"] .tashafi-hero::before {
+    right: auto;
+    left: -20%;
+}
+
+html[dir="rtl"] .tashafi-hero::after {
+    left: auto;
+    right: -10%;
+}
+
+/* === Steps RTL === */
+html[dir="rtl"] .tashafi-steps {
+    padding-left: 0;
+    padding-right: 60px;
+}
+
+html[dir="rtl"] .tashafi-steps::before {
+    left: auto;
+    right: 24px;
+}
+
+html[dir="rtl"] .tashafi-step {
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+html[dir="rtl"] .tashafi-step-number {
+    left: auto;
+    right: -56px;
+}
+
+/* === Footer Links RTL === */
+html[dir="rtl"] .tashafi-footer-links a:hover {
+    padding-left: 0;
+    padding-right: 4px;
+}
+
+/* === Contact RTL === */
+html[dir="rtl"] .tashafi-contact-info-card {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+/* === Blog Card RTL === */
+html[dir="rtl"] .tashafi-blog-body {
+    text-align: right;
+}
+
+/* === Testimonial RTL === */
+html[dir="rtl"] .tashafi-testimonial-quote {
+    left: auto;
+    right: 30px;
+}
+
+html[dir="rtl"] .tashafi-testimonial-author {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+/* === Buttons RTL === */
+html[dir="rtl"] .tashafi-btn {
+    flex-direction: row-reverse;
+}
+
+/* === Form RTL === */
+html[dir="rtl"] .tashafi-form-label {
+    text-align: right;
+}
+
+html[dir="rtl"] .tashafi-form-input,
+html[dir="rtl"] .tashafi-form-textarea {
+    text-align: right;
+}
+
+/* === Footer Bottom RTL === */
+html[dir="rtl"] .tashafi-footer-bottom {
+    flex-direction: row-reverse;
+}
+
+/* === Grid alignment for RTL === */
+html[dir="rtl"] .tashafi-footer-grid {
+    direction: rtl;
+}
+
+/* === Misc RTL Adjustments === */
+html[dir="rtl"] .fa-arrow-right::before {
+    content: "\f060";
+    /* fa-arrow-left */
+}
+
+html[dir="rtl"] .fa-chevron-right::before {
+    content: "\f053";
+    /* fa-chevron-left */
+}
+
+/* Mobile step rail is padded on the left in style.scss; mirror it. */
+@media (max-width: 768px) {
+    html[dir="rtl"] .tashafi-steps {
+        padding-left: 0;
+        padding-right: 50px;
+    }
+}

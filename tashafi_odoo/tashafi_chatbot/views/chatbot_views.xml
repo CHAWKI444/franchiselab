@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Backend Views for Chatbot Management -->
+
+    <!-- Knowledge Base Tree View -->
+    <record id="view_knowledge_base_tree" model="ir.ui.view">
+        <field name="name">tashafi.knowledge.base.tree</field>
+        <field name="model">tashafi.knowledge.base</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="keywords"/>
+                <field name="is_active"/>
+                <field name="last_reviewed"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Knowledge Base Form View -->
+    <record id="view_knowledge_base_form" model="ir.ui.view">
+        <field name="name">tashafi.knowledge.base.form</field>
+        <field name="model">tashafi.knowledge.base</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="keywords"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="is_active"/>
+                            <field name="last_reviewed"/>
+                            <field name="reviewed_by"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="English Content">
+                            <field name="content_en"/>
+                        </page>
+                        <page string="Arabic Content">
+                            <field name="content_ar"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Knowledge Base Action -->
+    <record id="action_knowledge_base" model="ir.actions.act_window">
+        <field name="name">Knowledge Base</field>
+        <field name="res_model">tashafi.knowledge.base</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Chatbot Sessions Tree View -->
+    <record id="view_chatbot_session_tree" model="ir.ui.view">
+        <field name="name">tashafi.chatbot.session.tree</field>
+        <field name="model">tashafi.chatbot.session</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="visitor_name"/>
+                <field name="visitor_email"/>
+                <field name="language"/>
+                <field name="state" decoration-success="state == 'active'" decoration-warning="state == 'escalated'" decoration-muted="state == 'closed'" widget="badge"/>
+                <field name="escalation_type"/>
+                <field name="message_count"/>
+                <field name="rating"/>
+                <field name="lead_id"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Chatbot Sessions Form View -->
+    <record id="view_chatbot_session_form" model="ir.ui.view">
+        <field name="name">tashafi.chatbot.session.form</field>
+        <field name="model">tashafi.chatbot.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="visitor_name"/>
+                            <field name="visitor_email"/>
+                            <field name="language"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="escalation_type"/>
+                            <field name="lead_id"/>
+                            <field name="rating"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Messages">
+                            <field name="message_ids">
+                                <tree>
+                                    <field name="create_date"/>
+                                    <field name="is_user"/>
+                                    <field name="language"/>
+                                    <field name="content"/>
+                                    <field name="confidence_score"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Chatbot Sessions Action -->
+    <record id="action_chatbot_sessions" model="ir.actions.act_window">
+        <field name="name">Chatbot Conversations</field>
+        <field name="res_model">tashafi.chatbot.session</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Chatbot Config Form View -->
+    <record id="view_chatbot_config_form" model="ir.ui.view">
+        <field name="name">tashafi.chatbot.config.form</field>
+        <field name="model">tashafi.chatbot.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="General">
+                            <field name="name"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group string="AI Provider">
+                            <field name="ai_provider"/>
+                            <field name="api_key" password="True"/>
+                            <field name="model_name"/>
+                            <field name="max_tokens"/>
+                            <field name="temperature"/>
+                            <field name="confidence_threshold"/>
+                        </group>
+                    </group>
+                    <group string="Messages">
+                        <group>
+                            <field name="welcome_message_en"/>
+                            <field name="fallback_message_en"/>
+                        </group>
+                        <group>
+                            <field name="welcome_message_ar"/>
+                            <field name="fallback_message_ar"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="auto_create_lead"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Chatbot Config Action -->
+    <record id="action_chatbot_config" model="ir.actions.act_window">
+        <field name="name">Chatbot Settings</field>
+        <field name="res_model">tashafi.chatbot.config</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_tashafi_chatbot_root"
+              name="Tashafi Chatbot"
+              web_icon="tashafi_chatbot,static/description/icon.png"
+              sequence="25"/>
+
+    <menuitem id="menu_chatbot_conversations"
+              name="Conversations"
+              parent="menu_tashafi_chatbot_root"
+              action="action_chatbot_sessions"
+              sequence="10"/>
+
+    <menuitem id="menu_chatbot_knowledge"
+              name="Knowledge Base"
+              parent="menu_tashafi_chatbot_root"
+              action="action_knowledge_base"
+              sequence="20"/>
+
+    <menuitem id="menu_chatbot_config"
+              name="Settings"
+              parent="menu_tashafi_chatbot_root"
+              action="action_chatbot_config"
+              sequence="99"/>
+</odoo>

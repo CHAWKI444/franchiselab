@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="service_strategy" model="tashafi.service">
+            <field name="name">General Medicine &amp; Emergency</field>
+            <field name="subtitle">Primary care, plus urgent care</field>
+            <field name="description"><![CDATA[
+                <p>Daytime primary care. Emergency and ambulance support stay available 24/7.</p>
+            ]]></field>
+            <field name="icon">fa-stethoscope</field>
+            <field name="sequence">10</field>
+            <field name="color">#0f766e</field>
+        </record>
+
+        <record id="service_health" model="tashafi.service">
+            <field name="name">Women's &amp; Children's Health</field>
+            <field name="subtitle">Gynecology, obstetrics, and pediatrics</field>
+            <field name="description"><![CDATA[
+                <p>Pregnancy care, women's health, and dedicated pediatric visits.</p>
+            ]]></field>
+            <field name="icon">fa-child</field>
+            <field name="sequence">20</field>
+            <field name="color">#0ea5e9</field>
+        </record>
+
+        <record id="service_digital" model="tashafi.service">
+            <field name="name">Specialty Clinics</field>
+            <field name="subtitle">Heart, surgery, and internal medicine</field>
+            <field name="description"><![CDATA[
+                <p>Cardiology, surgery, neurology, and the other specialties listed on the Services page.</p>
+            ]]></field>
+            <field name="icon">fa-heartbeat</field>
+            <field name="sequence">30</field>
+            <field name="color">#0369a1</field>
+        </record>
+
+        <record id="service_training" model="tashafi.service">
+            <field name="name">Diagnostics &amp; Pharmacy</field>
+            <field name="subtitle">Imaging, laboratory, and medication</field>
+            <field name="description"><![CDATA[
+                <p>Radiology, laboratory analysis, and an in-house pharmacy in the same complex.</p>
+            ]]></field>
+            <field name="icon">fa-flask</field>
+            <field name="sequence">40</field>
+            <field name="color">#d4a853</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         Tashafi Base Layout
+         Wraps all pages with navbar + footer
+         ============================================ -->
+
+    <!-- Override default website layout for Tashafi branding -->
+    <template id="tashafi_layout" name="Tashafi Layout" inherit_id="website.layout">
+        <xpath expr="//head" position="inside">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Tajawal:wght@300;400;500;700;800&amp;display=swap"/>
+        </xpath>
+        <xpath expr="//header" position="attributes">
+            <attribute name="class" add="tashafi-navbar" separator=" "/>
+        </xpath>
+        <!-- Ensure Sign In link has premium styling -->
+        <xpath expr="//t[@t-call='portal.placeholder_user_sign_in']" position="replace">
+            <div class="tashafi-nav-auth ms-lg-3">
+                <t t-call="portal.placeholder_user_sign_in"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Tashafi Footer -->
+    <template id="tashafi_footer" name="Tashafi Footer" inherit_id="website.layout">
+        <xpath expr="//footer" position="replace">
+            <footer class="tashafi-footer">
+                <div class="tashafi-container">
+                    <div class="tashafi-footer-grid">
+                        <!-- Brand Column -->
+                        <div>
+                            <h4 style="font-size: 1.5rem; text-transform: none; letter-spacing: 0;">
+                                Tashafi
+                            </h4>
+                            <p style="margin-top: 12px; line-height: 1.8; font-size: 0.925rem;">
+                                Medical complex on King Fahd Road, Abha.
+                                Clinic visits Saturday–Thursday, 9:00–16:00. Emergency 24/7.
+                            </p>
+                        </div>
+                        <!-- Quick Links -->
+                        <div>
+                            <h4>Quick Links</h4>
+                            <ul class="tashafi-footer-links">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about">About</a></li>
+                                <li><a href="/services">Services</a></li>
+                                <li><a href="/approach">Your visit</a></li>
+                                <li><a href="/book-consultation">Book</a></li>
+                            </ul>
+                        </div>
+                        <!-- Resources -->
+                        <div>
+                            <h4>Resources</h4>
+                            <ul class="tashafi-footer-links">
+                                <li><a href="/insights">Insights</a></li>
+                                <li><a href="/contact">Contact</a></li>
+                                <li><a href="/privacy">Privacy Policy</a></li>
+                                <li><a href="/terms">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                        <!-- Contact -->
+                        <div>
+                            <h4>Contact Us</h4>
+                            <ul class="tashafi-footer-links">
+                                <li>
+                                    <a href="mailto:info@tashafi.com.sa?subject=Inquiry%20from%20Website">
+                                        <i class="fa fa-envelope me-2"/> info@tashafi.com.sa
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://wa.me/96692014580?text=Hello%20Tashafi"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fa fa-whatsapp me-2"/> WhatsApp: 92014580
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.google.com/maps/search/Tashafi+-+Abha+on+King+Fahd+Road"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fa fa-map-marker me-2"/> Tashafi - Abha on King Fahd Road
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tashafi-footer-bottom">
+                        <span>© <t t-esc="datetime.date.today().year"/> Tashafi Medical Complex, Abha.</span>
+                    </div>
+                </div>
+            </footer>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tashafi_appt_type_public,tashafi.appointment.type.public,model_tashafi_appointment_type,base.group_public,1,0,0,0
+access_tashafi_appt_type_user,tashafi.appointment.type.user,model_tashafi_appointment_type,base.group_user,1,0,0,0
+access_tashafi_appt_type_designer,tashafi.appointment.type.designer,model_tashafi_appointment_type,website.group_website_designer,1,1,1,1
+access_tashafi_appt_type_system,tashafi.appointment.type.system,model_tashafi_appointment_type,base.group_system,1,1,1,1
+access_tashafi_appt_user,tashafi.appointment.user,model_tashafi_appointment,base.group_user,1,1,1,0
+access_tashafi_appt_system,tashafi.appointment.system,model_tashafi_appointment,base.group_system,1,1,1,1

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         BOOK A CONSULTATION PAGE
+         Embeds Google Calendar booking
+         ============================================ -->
+    <template id="page_booking" name="Tashafi Booking">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'booking'"/>
+            <t t-set="meta_title">Book an appointment – Tashafi Medical Complex</t>
+            <t t-set="meta_description">Request a clinic visit at Tashafi on King Fahd Road, Abha. Saturday–Thursday 9:00–16:00. For emergencies call 92014580.</t>
+
+            <!-- Page Header -->
+            <section class="tashafi-section" style="background: var(--tashafi-gradient-dark); color: #fff; padding: 120px 0 60px;">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-hero-badge" style="margin: 0 auto 16px;">
+                        <i class="fa fa-calendar"/> Book an appointment
+                    </div>
+                    <h1 class="tashafi-section-title" style="color: #fff;">
+                        Request a <span>clinic visit</span>
+                    </h1>
+                    <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8;">
+                        Choose a date and time. The clinic confirms by email.
+                        Clinic hours: Saturday–Thursday, 9:00–16:00. Emergencies: call 92014580.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Google Calendar: only true embed URLs get an iframe; other links → button only (no blank box) -->
+            <t t-set="booking_cal_url" t-value="google_booking_url or 'https://calendar.app.google/vvYMQRX9uhA7QX926'"/>
+            <t t-set="booking_cal_lower" t-value="(booking_cal_url or '').lower()"/>
+            <t t-set="booking_iframe_embed"
+               t-value="'calendar.google.com' in booking_cal_lower and 'embed' in booking_cal_lower"/>
+
+            <section class="tashafi-section tashafi-booking-gcal-section">
+                <div class="tashafi-container">
+                    <div id="tashafi-native-booking"/>
+                    <!-- Centred Google Calendar entry: large icon + CTA -->
+                    <div class="tashafi-booking-gcal-card">
+                        <a t-att-href="booking_cal_url"
+                           target="_blank" rel="noopener noreferrer"
+                           class="tashafi-booking-gcal-icon-link"
+                           title="Open Google Calendar"
+                           aria-label="Open Google Calendar booking in a new tab">
+                            <span class="tashafi-booking-gcal-icon-ring">
+                                <i class="fa fa-calendar" aria-hidden="true"/>
+                            </span>
+                            <span class="tashafi-booking-gcal-icon-caption">Google Calendar</span>
+                        </a>
+                        <h2 class="tashafi-booking-gcal-title">
+                            Choose your <span>time slot</span>
+                        </h2>
+                        <p class="tashafi-booking-gcal-lead">
+                            <t t-if="not booking_iframe_embed">
+                                Tap the calendar icon or the button below — your booking opens in a new tab
+                                (Google does not allow <em>calendar.app.google</em> links inside this page).
+                            </t>
+                            <t t-if="booking_iframe_embed">
+                                You can book in the embedded calendar below. If it stays empty, use the icon or button to open the same page in a new tab.
+                            </t>
+                        </p>
+                        <a t-att-href="booking_cal_url"
+                           target="_blank" rel="noopener noreferrer"
+                           class="tashafi-booking-gcal-btn">
+                            <i class="fa fa-external-link"/>
+                            Open Google Calendar booking
+                        </a>
+                        <p class="tashafi-booking-gcal-hint">
+                            Opens in a new tab · Ouvre dans un nouvel onglet
+                        </p>
+                    </div>
+
+                    <!-- Iframe only for calendar.google.com URLs that contain "embed" (otherwise expect a blank frame) -->
+                    <div t-if="booking_iframe_embed"
+                         class="tashafi-card tashafi-booking-iframe-shell"
+                         style="padding: 0; overflow: hidden; border-radius: var(--tashafi-radius-xl); min-height: 400px; background: #e2e8f0; border: 1px solid #cbd5e1;">
+                        <p style="margin: 0; padding: 12px 16px; font-size: 0.88rem; color: var(--tashafi-text-muted); background: #f8fafc; border-bottom: 1px solid #e2e8f0; text-align: center;">
+                            Embedded calendar — if this area stays blank, use the button above.
+                        </p>
+                        <iframe t-att-src="booking_cal_url"
+                                class="tashafi-booking-gcal-frame"
+                                width="100%"
+                                height="640"
+                                style="border: none; display: block; min-height: 480px; background: #fff;"
+                                loading="lazy"
+                                allow="camera; microphone; clipboard-write"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                title="Tashafi Consultation Booking Calendar">
+                        </iframe>
+                        <p style="margin: 0; padding: 14px 16px; font-size: 0.88rem; text-align: center; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+                            <a t-att-href="booking_cal_url" target="_blank" rel="noopener noreferrer"
+                               class="tashafi-btn tashafi-btn-outline" style="display: inline-flex; align-items: center; gap: 8px;">
+                                <i class="fa fa-external-link"/>
+                                Open booking in a new tab
+                            </a>
+                        </p>
+                    </div>
+
+                    <p t-if="request.env.user.has_group('base.group_system') or request.env.user.has_group('website.group_website_restricted_editor')"
+                       class="text-center" style="margin-top: 24px; color: var(--tashafi-text-muted); font-size: 0.88rem; padding: 12px; background: #fffbeb; border-radius: 8px; border: 1px solid #fcd34d;">
+                        <strong>Admin / Editor:</strong> set
+                        <code>tashafi_booking.google_calendar_embed_url</code>
+                        (Settings → Technical → System Parameters).
+                        Appointment links (<code>calendar.app.google/...</code>) only open via the button.
+                        An in-page calendar appears only if the URL contains
+                        <code>calendar.google.com</code> and <code>embed</code> (e.g.
+                        <code>calendar.google.com/calendar/embed?...</code>).
+                    </p>
+
+                    <!-- Alternative Contact -->
+                    <div class="text-center" style="margin-top: 48px;">
+                        <p style="color: var(--tashafi-text-muted); font-size: 1.05rem; margin-bottom: 20px;">
+                            Need something else, or is this an emergency?
+                        </p>
+                        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                            <a href="/contact" class="tashafi-btn tashafi-btn-outline">
+                                <i class="fa fa-envelope me-1"/> Contact form
+                            </a>
+                            <a href="tel:+96692014580" class="tashafi-btn tashafi-btn-dark">
+                                <i class="fa fa-phone me-1"/> Call 92014580
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </t>
+    </template>
+</odoo>

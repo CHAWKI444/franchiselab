@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Point default portal "Sign in" to themed /login; add Sign up -->
+    <template id="tashafi_portal_sign_in" inherit_id="portal.user_sign_in">
+        <xpath expr="//a[contains(@t-attf-href, '/web/login')]" position="replace">
+            <a t-att-href="'/login?redirect=' + (request.httprequest.path or '/')"
+               t-attf-class="#{_link_class}">Sign in</a>
+        </xpath>
+        <xpath expr="//li[@groups='base.group_public' and .//a[contains(@t-att-href, '/login')]]" position="after">
+            <li t-if="request.env['res.users']._get_signup_invitation_scope() == 'b2c'"
+                groups="base.group_public"
+                t-nocache="Profile session and user group can change unrelated to parent caches."
+                t-nocache-_item_class="_item_class"
+                t-nocache-_link_class="_link_class"
+                t-attf-class="#{_item_class} o_no_autohide_item">
+                <a href="/signup" t-attf-class="#{_link_class}">Sign up</a>
+            </li>
+        </xpath>
+    </template>
+</odoo>

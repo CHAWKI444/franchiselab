@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         Tashafi — Website login & signup (Odoo 17)
+         ============================================ -->
+
+    <template id="page_login" name="Tashafi Login">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'login'"/>
+            <t t-set="meta_title">Log in — Tashafi</t>
+            <t t-set="meta_description">Sign in to your Tashafi account.</t>
+
+            <div class="tashafi-auth-page">
+                <div class="tashafi-auth-card">
+                    <h1>Welcome back</h1>
+                    <p class="tashafi-auth-sub">Sign in with your email and password.</p>
+
+                    <div t-if="error" class="tashafi-auth-error" role="alert">
+                        <t t-esc="error"/>
+                    </div>
+
+                    <form action="/login" method="post" class="tashafi-auth-form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="redirect" t-att-value="redirect or ''"/>
+
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-login-email">Email</label>
+                            <input id="tashafi-login-email" type="email" name="login"
+                                   t-att-value="login" required="required" autocomplete="username"
+                                   placeholder="you@company.com"/>
+                        </div>
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-login-password">Password</label>
+                            <input id="tashafi-login-password" type="password" name="password"
+                                   required="required" autocomplete="current-password"/>
+                        </div>
+
+                        <button type="submit" class="tashafi-auth-submit">Sign in</button>
+                    </form>
+
+                    <div class="tashafi-auth-footer">
+                        <span>New here?</span>
+                        <a href="/signup">Create an account</a>
+                        <span> · </span>
+                        <a href="/web/reset_password">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_signup" name="Tashafi Sign up">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'signup'"/>
+            <t t-set="meta_title">Sign up — Tashafi</t>
+            <t t-set="meta_description">Create your Tashafi website account.</t>
+
+            <div class="tashafi-auth-page">
+                <div class="tashafi-auth-card">
+                    <h1>Create your account</h1>
+                    <p class="tashafi-auth-sub">Enter your details below. You will be signed in after registration.</p>
+
+                    <div t-if="error" class="tashafi-auth-error" role="alert">
+                        <t t-esc="error"/>
+                    </div>
+
+                    <div t-if="not signup_allowed" class="tashafi-auth-error" role="status">
+                        Public registration is turned off for this site (B2B mode), or it was disabled in settings.
+                        After updating the module Tashafi Website, B2C sign up is enabled automatically.
+                        You can also enable it in Odoo: Settings → Website → (Customer account / Free sign up) depending on your version.
+                    </div>
+
+                    <form t-if="signup_allowed" action="/signup" method="post" class="tashafi-auth-form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="redirect" t-att-value="redirect or ''"/>
+
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-signup-name">Full name</label>
+                            <input id="tashafi-signup-name" type="text" name="name"
+                                   t-att-value="name" required="required" autocomplete="name"/>
+                        </div>
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-signup-email">Email</label>
+                            <input id="tashafi-signup-email" type="email" name="login"
+                                   t-att-value="login" required="required" autocomplete="email"
+                                   placeholder="you@company.com"/>
+                        </div>
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-signup-password">Password</label>
+                            <input id="tashafi-signup-password" type="password" name="password"
+                                   required="required" autocomplete="new-password" minlength="6"/>
+                        </div>
+                        <div class="tashafi-auth-field">
+                            <label for="tashafi-signup-confirm">Confirm password</label>
+                            <input id="tashafi-signup-confirm" type="password" name="confirm_password"
+                                   required="required" autocomplete="new-password" minlength="6"/>
+                        </div>
+
+                        <button type="submit" class="tashafi-auth-submit">Create account</button>
+                    </form>
+
+                    <div class="tashafi-auth-footer">
+                        <span>Already have an account?</span>
+                        <a t-att-href="'/login' + ('?redirect=' + redirect if redirect else '')">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

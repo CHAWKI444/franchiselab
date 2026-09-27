@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================
+         SERVICES PAGE
+         ============================================ -->
+    <template id="page_services" name="Tashafi Services">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'services'"/>
+            <t t-set="meta_title">Medical Services – Tashafi Medical Complex</t>
+            <t t-set="meta_description">Explore our comprehensive range of medical services and specialties at Tashafi Medical Complex.</t>
+
+            <!-- Page Header -->
+            <section class="tashafi-section" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: #fff; padding: 120px 0 80px;">
+                <div class="tashafi-container text-center">
+                    <div class="tashafi-hero-badge" style="margin: 0 auto 16px; background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.3);">
+                        <i class="fa fa-heartbeat"/> Tashafi Medical Complex
+                    </div>
+                    <h1 class="tashafi-section-title" style="color: #fff;">
+                        Our Medical <span>Services</span>
+                    </h1>
+                    <p style="color: rgba(255,255,255,0.9); max-width: 700px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8;">
+                        Comprehensive healthcare services covering a wide range of medical specialties, ensuring continuous and specialized care for you and your family.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Medical Departments Grid -->
+            <section class="tashafi-section" style="background-color: #f8fafc;">
+                <div class="tashafi-container">
+                    <div class="row g-4">
+                        <!-- General Medicine -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-stethoscope"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">General Medicine &amp; Emergency Care</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">24/7 support for all primary care and urgent health needs.</p>
+                            </div>
+                        </div>
+
+                        <!-- Surgery -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-user-md"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Surgery</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">General, Orthopedic, Cosmetic, and Reconstructive surgeries.</p>
+                            </div>
+                        </div>
+
+                        <!-- Gynecology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-female"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Gynecology &amp; Obstetrics</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Pregnancy, fertility, and comprehensive women’s health.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pediatrics -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-child"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Pediatrics</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Dedicated child healthcare and specialized newborn services.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cardiology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-heartbeat"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Cardiology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Expert treatment for heart diseases and hypertension.</p>
+                            </div>
+                        </div>
+
+                        <!-- Neurology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-magic"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Neurology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Advanced care for brain and nervous system disorders.</p>
+                            </div>
+                        </div>
+
+                        <!-- Psychiatry -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-user-circle"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Psychiatry</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Compassionate mental health and addiction treatment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Endocrinology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-flask"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Endocrinology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Management of diabetes and various hormonal disorders.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pulmonology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-leaf"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Pulmonology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Expert care for respiratory diseases like asthma.</p>
+                            </div>
+                        </div>
+
+                        <!-- Gastroenterology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-medkit"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Gastroenterology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Complete diagnostic and treatment for digestive system care.</p>
+                            </div>
+                        </div>
+
+                        <!-- Urology -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-tint"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Urology</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Specialized urinary and reproductive health services.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dentistry & Orthodontics -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-smile-o"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Dentistry &amp; Orthodontics</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Comprehensive dental care and smile enhancement.</p>
+                            </div>
+                        </div>
+
+                        <!-- Radiology & Imaging -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-camera-retro"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Radiology &amp; Imaging</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Advanced X-ray, ultrasound, and scanner diagnostics.</p>
+                            </div>
+                        </div>
+
+                        <!-- Laboratory Analysis -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-microscope"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Laboratory Analysis</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">Fast and accurate medical testing and analysis.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pharmacy Services -->
+                        <div class="col-lg-3 col-md-6">
+                            <div class="tashafi-card text-center h-100" style="padding: 30px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <div class="tashafi-card-icon mx-auto" style="width: 60px; height: 60px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px;">
+                                    <i class="fa fa-plus-square"/>
+                                </div>
+                                <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 12px;">Pharmacy Services</h3>
+                                <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">In-house pharmacy with comprehensive medication availability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Facilities & Features Section -->
+            <section class="tashafi-section" style="background: #fff;">
+                <div class="tashafi-container">
+                    <div class="text-center mb-5">
+                        <h2 style="font-size: 2rem; color: #0f172a; font-weight: 800; margin-bottom: 16px;">Facilities &amp; Features</h2>
+                        <p style="color: #64748b; max-width: 600px; margin: 0 auto; line-height: 1.6;">Our state-of-the-art facilities ensure that you receive the highest standard of care in a comfortable environment.</p>
+                    </div>
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6">
+                            <div style="background: #f1f5f9; border-radius: 24px; padding: 40px; position: relative;">
+                                <img src="/tashafi_website/static/description/banner.png" alt="Medical Facilities" class="img-fluid rounded shadow-sm" style="width: 100%; border-radius: 16px;" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&amp;fit=crop&amp;w=800&amp;q=80';"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <!-- Feature 1 -->
+                            <div class="d-flex align-items-start mb-4">
+                                <div style="width: 48px; height: 48px; background: rgba(14,165,233,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.25rem; flex-shrink: 0; margin-right: 16px;">
+                                    <i class="fa fa-ambulance"/>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1.15rem; color: #0f172a; font-weight: 700; margin-bottom: 8px;">Ambulance service (24/7)</h4>
+                                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Rapid response emergency transport available around the clock.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 2 -->
+                            <div class="d-flex align-items-start mb-4">
+                                <div style="width: 48px; height: 48px; background: rgba(14,165,233,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.25rem; flex-shrink: 0; margin-right: 16px;">
+                                    <i class="fa fa-bed"/>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1.15rem; color: #0f172a; font-weight: 700; margin-bottom: 8px;">ICU and inpatient care</h4>
+                                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Intensive care units equipped for critical needs and comfortable patient suites.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 3 -->
+                            <div class="d-flex align-items-start mb-4">
+                                <div style="width: 48px; height: 48px; background: rgba(14,165,233,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.25rem; flex-shrink: 0; margin-right: 16px;">
+                                    <i class="fa fa-calendar-check-o"/>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1.15rem; color: #0f172a; font-weight: 700; margin-bottom: 8px;">Online appointment booking</h4>
+                                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Easy and seamless scheduling interface to connect you with our doctors.</p>
+                                </div>
+                            </div>
+                            <!-- Feature 4 -->
+                            <div class="d-flex align-items-start">
+                                <div style="width: 48px; height: 48px; background: rgba(14,165,233,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 1.25rem; flex-shrink: 0; margin-right: 16px;">
+                                    <i class="fa fa-cogs"/>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1.15rem; color: #0f172a; font-weight: 700; margin-bottom: 8px;">Modern medical equipment</h4>
+                                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Latest generation and high-precision technological tools to guarantee correct diagnosis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="tashafi-section" style="background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: #fff; padding: 80px 0; text-align: center;">
+                <div class="tashafi-container">
+                    <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 16px;">Ready to Take Care of Your Health?</h2>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px; margin: 0 auto 32px;">Schedule your visit easily using our online platform.</p>
+                    <a href="/book-consultation" class="btn btn-light" style="padding: 14px 32px; font-weight: 700; font-size: 1.05rem; border-radius: 50px; color: #0284c7; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        Book an Appointment
+                    </a>
+                </div>
+            </section>
+
+        </t>
+    </template>
+</odoo>

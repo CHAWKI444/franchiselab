@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom Website Snippets for Tashafi -->
+
+    <!-- CTA Banner Snippet -->
+    <template id="snippet_cta_banner" name="Tashafi CTA Banner">
+        <section class="tashafi-cta">
+            <div class="tashafi-container" style="position: relative; z-index: 1;">
+                <h2>Book a visit at the Abha complex</h2>
+                <p>Clinic appointments are Saturday to Thursday, 9:00–16:00. For an emergency, call 92014580 any day.</p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="/book-consultation" class="tashafi-btn tashafi-btn-outline tashafi-btn-pulse">
+                        <i class="fa fa-calendar me-1"/> Book an appointment
+                    </a>
+                    <a href="/contact" class="tashafi-btn" style="background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.25);">
+                        <i class="fa fa-envelope me-1"/> Get in Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Stats Section Snippet -->
+    <template id="snippet_stats" name="Tashafi Stats">
+        <section class="tashafi-section tashafi-section-alt">
+            <div class="tashafi-container">
+                <div class="tashafi-stats tashafi-stagger">
+                    <div class="tashafi-stat tashafi-reveal">
+                        <div class="tashafi-stat-number" data-count="13" data-suffix="">0</div>
+                        <div class="tashafi-stat-label">Years of care in Abha</div>
+                    </div>
+                    <div class="tashafi-stat tashafi-reveal">
+                        <div class="tashafi-stat-number" data-count="15" data-suffix="">0</div>
+                        <div class="tashafi-stat-label">Specialties on this site</div>
+                    </div>
+                    <div class="tashafi-stat tashafi-reveal">
+                        <div class="tashafi-stat-number" data-count="6" data-suffix="">0</div>
+                        <div class="tashafi-stat-label">Clinic days each week</div>
+                    </div>
+                    <div class="tashafi-stat tashafi-reveal">
+                        <div class="tashafi-stat-number" data-count="24" data-suffix="/7">0/7</div>
+                        <div class="tashafi-stat-label">Emergency and ambulance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="tashafi.service" name="_align_clinic_public_copy"/>
+</odoo>

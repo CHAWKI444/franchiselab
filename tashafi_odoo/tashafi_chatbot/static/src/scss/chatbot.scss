@@ -1,0 +1,581 @@
+/* ============================================
+   Tashafi AI Chat – ChatGPT-Style Embedded Section
+   ============================================ */
+
+/* === Chat Container (Floating) === */
+.tashafi-floating-chat-widget {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    width: 380px;
+    z-index: 9999;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    overflow: hidden;
+    animation: tashafi-chat-popup 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes tashafi-chat-popup {
+    0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === Chatbot Toggle Button === */
+.tashafi-chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 16px rgba(14,165,233,0.4);
+    z-index: 10000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tashafi-chatbot-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(14,165,233,0.5);
+}
+
+.tashafi-ai-header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.tashafi-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(14,165,233,0.12);
+    border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 9999px;
+    color: #38bdf8;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.03em;
+}
+
+.tashafi-ai-badge i {
+    font-size: 0.75rem;
+}
+
+.tashafi-ai-header h2 {
+    color: #fff;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+}
+
+.tashafi-ai-header h2 span {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tashafi-ai-header p {
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* === Chat Container === */
+.tashafi-chat-container {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.tashafi-chat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* === Chat Toolbar === */
+.tashafi-chat-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.tashafi-chat-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tashafi-chat-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: tashafi-pulse-dot 2s infinite;
+}
+
+@keyframes tashafi-pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.tashafi-chat-toolbar-left span {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.tashafi-chat-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.tashafi-chat-new-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    white-space: nowrap;
+}
+
+.tashafi-chat-new-btn:hover {
+    background: rgba(14,165,233,0.12);
+    border-color: rgba(14,165,233,0.35);
+    color: #e2e8f0;
+}
+
+.tashafi-chat-new-btn i {
+    font-size: 0.7rem;
+    opacity: 0.9;
+}
+
+.tashafi-chat-lang-toggle {
+    display: flex;
+    gap: 4px;
+}
+
+.tashafi-chat-lang-toggle button {
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tashafi-chat-lang-toggle button.active {
+    background: rgba(14,165,233,0.15);
+    border-color: rgba(14,165,233,0.3);
+    color: #38bdf8;
+}
+
+.tashafi-chat-lang-toggle button:hover {
+    color: rgba(255,255,255,0.7);
+}
+
+/* === Messages Area === */
+.tashafi-chat-messages {
+    min-height: 300px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+}
+
+.tashafi-chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.tashafi-chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tashafi-chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* === Message Bubble === */
+.tashafi-chat-msg {
+    display: flex;
+    gap: 12px;
+    max-width: 90%;
+    animation: tashafi-msg-appear 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes tashafi-msg-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tashafi-chat-msg.user-msg {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.tashafi-chat-msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.tashafi-chat-msg.bot-msg .tashafi-chat-msg-avatar {
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    color: #fff;
+}
+
+.tashafi-chat-msg.user-msg .tashafi-chat-msg-avatar {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+}
+
+.tashafi-chat-msg-content {
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.tashafi-chat-msg.bot-msg .tashafi-chat-msg-content {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.85);
+    border-bottom-left-radius: 4px;
+}
+
+.tashafi-chat-msg.user-msg .tashafi-chat-msg-content {
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+/* RTL messages */
+.tashafi-chat-msg.rtl-msg {
+    direction: rtl;
+    text-align: right;
+}
+
+.tashafi-chat-msg.rtl-msg.user-msg {
+    align-self: flex-start;
+    flex-direction: row;
+}
+
+.tashafi-chat-msg.rtl-msg.bot-msg {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+/* === Typing Indicator === */
+.tashafi-chat-typing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.tashafi-chat-typing-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.tashafi-chat-typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+}
+
+.tashafi-chat-typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    animation: tashafi-dot-bounce 1.4s ease-in-out infinite;
+}
+
+.tashafi-chat-typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.tashafi-chat-typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes tashafi-dot-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+/* === Suggestion Chips === */
+.tashafi-chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 20px 16px 20px;
+}
+
+.tashafi-chat-suggestions button {
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.tashafi-chat-suggestions button:hover {
+    background: rgba(14,165,233,0.12);
+    border-color: rgba(14,165,233,0.3);
+    color: #38bdf8;
+}
+
+/* === Input Area === */
+.tashafi-chat-input-area {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.tashafi-chat-input-area input {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.tashafi-chat-input-area input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+.tashafi-chat-input-area input:focus {
+    border-color: rgba(14,165,233,0.4);
+}
+
+.tashafi-chat-send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tashafi-chat-send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(14,165,233,0.3);
+}
+
+.tashafi-chat-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* === Escalation Options === */
+.tashafi-chat-escalation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.tashafi-chat-escalation button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tashafi-chat-escalation button:hover {
+    background: rgba(14,165,233,0.12);
+    border-color: rgba(14,165,233,0.3);
+    color: #38bdf8;
+}
+
+/* === Empty State === */
+.tashafi-chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.tashafi-chat-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0f766e, #0ea5e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.tashafi-chat-empty h3 {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.tashafi-chat-empty p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+    margin: 0;
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+/* === RTL Window === */
+.tashafi-chat-box.rtl {
+    direction: rtl;
+}
+
+.tashafi-chat-box.rtl .tashafi-chat-input-area {
+    flex-direction: row-reverse;
+}
+
+.tashafi-chat-box.rtl .tashafi-chat-input-area input {
+    text-align: right;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .tashafi-floating-chat-widget {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        bottom: 84px;
+    }
+
+    .tashafi-chatbot-toggle {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .tashafi-ai-section {
+        padding: 50px 16px;
+    }
+
+    .tashafi-ai-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .tashafi-chat-messages {
+        min-height: 240px;
+        max-height: 320px;
+    }
+
+    .tashafi-chat-msg {
+        max-width: 95%;
+    }
+
+    .tashafi-chat-suggestions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .tashafi-chat-suggestions::-webkit-scrollbar {
+        display: none;
+    }
+}

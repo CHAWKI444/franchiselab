@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default Live Chat Channel -->
+        <record id="livechat_channel_tashafi" model="im_livechat.channel">
+            <field name="name">Tashafi Support</field>
+            <field name="button_text">Chat with us</field>
+            <field name="default_message">Hello! How can we assist you today? | مرحباً! كيف يمكننا مساعدتك اليوم؟</field>
+            <field name="input_placeholder">Type a message...</field>
+            <field name="auto_create_lead" eval="True"/>
+            <field name="default_language">en</field>
+            <field name="tawk_to_enabled" eval="True"/>
+            <field name="tawk_to_property_id">6987b39639c3861c36237ba2</field>
+            <field name="tawk_to_widget_id">1jgt1b1a7</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,113 @@
+/* Tashafi auth pages — minimal, no @import (Odoo assets bundle safe) */
+.tashafi-auth-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px;
+    background: var(--tashafi-bg-alt, #f8fafc);
+}
+
+.tashafi-auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--tashafi-bg-card, #fff);
+    border-radius: var(--tashafi-radius-lg, 20px);
+    box-shadow: var(--tashafi-shadow-lg, 0 12px 40px rgba(0, 0, 0, 0.08));
+    padding: 40px 36px;
+    border: 1px solid var(--tashafi-border, #e2e8f0);
+}
+
+.tashafi-auth-card h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    color: var(--tashafi-text, #1e293b);
+}
+
+.tashafi-auth-card .tashafi-auth-sub {
+    color: var(--tashafi-text-muted, #64748b);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.tashafi-auth-field {
+    margin-bottom: 18px;
+}
+
+.tashafi-auth-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--tashafi-text, #1e293b);
+    margin-bottom: 6px;
+}
+
+.tashafi-auth-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--tashafi-border, #e2e8f0);
+    border-radius: var(--tashafi-radius-md, 12px);
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.tashafi-auth-field input:focus {
+    outline: none;
+    border-color: var(--tashafi-accent, #0ea5e9);
+}
+
+.tashafi-auth-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 12px 14px;
+    border-radius: var(--tashafi-radius-md, 12px);
+    font-size: 0.875rem;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+}
+
+.tashafi-auth-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--tashafi-radius-md, 12px);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: var(--tashafi-gradient-primary, linear-gradient(135deg, #0f766e, #0ea5e9));
+    color: #fff;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.tashafi-auth-submit:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+.tashafi-auth-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--tashafi-text-muted, #64748b);
+}
+
+.tashafi-auth-footer a {
+    color: var(--tashafi-primary, #0f766e);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tashafi-auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .tashafi-auth-card {
+        padding: 28px 22px;
+    }
+}

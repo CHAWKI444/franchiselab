@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- tawk.to is injected only when a channel has it enabled and valid ids. -->
+    <template id="tawk_script" name="Tashafi tawk.to Script" inherit_id="website.layout">
+        <xpath expr="//body" position="inside">
+            <t t-set="tawk_channel" t-value="request.env['im_livechat.channel'].sudo().search([('tawk_to_enabled', '=', True)], limit=1)"/>
+            <t t-set="tawk_url" t-value="tawk_channel.get_tawk_embed_url() if tawk_channel else False"/>
+            <script t-if="tawk_url" type="text/javascript">
+                var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+                (function () {
+                    var s1 = document.createElement("script"),
+                        s0 = document.getElementsByTagName("script")[0];
+                    s1.async = true;
+                    s1.src = '<t t-esc="tawk_url"/>';
+                    s1.charset = 'UTF-8';
+                    s1.setAttribute('crossorigin', '*');
+                    if (s0 &amp;&amp; s0.parentNode) {
+                        s0.parentNode.insertBefore(s1, s0);
+                    } else {
+                        document.body.appendChild(s1);
+                    }
+                })();
+            </script>
+        </xpath>
+    </template>
+
+    <record id="im_livechat_channel_view_form_tashafi" model="ir.ui.view">
+        <field name="name">im_livechat.channel.form.tashafi</field>
+        <field name="model">im_livechat.channel</field>
+        <field name="inherit_id" ref="im_livechat.im_livechat_channel_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='options']" position="inside">
+                <group string="Tashafi">
+                    <field name="auto_create_lead"/>
+                    <field name="default_language"/>
+                    <field name="tawk_to_enabled"/>
+                    <field name="tawk_to_property_id" invisible="not tawk_to_enabled"/>
+                    <field name="tawk_to_widget_id" invisible="not tawk_to_enabled"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
